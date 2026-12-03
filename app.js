@@ -1,1551 +1,905 @@
-// --- Data: Word Packages ---
-let wordPackages = [
-    { id: 'paket1', category: 'Wortpakete', level: 'Ein|fach 1', title: 'Pa|ket 1', words: ['und', 'in', 'zu', 'der', 'die', 'das', 'er', 'sie', 'es', 'auf'] },
-    { id: 'paket2', category: 'Wortpakete', level: 'Ein|fach 2', title: 'Pa|ket 2', words: ['mit', 'von', 'ist', 'im', 'an', 'für', 'was', 'wie', 'wir', 'aus'] },
-    { id: 'paket3', category: 'Wortpakete', level: 'Mit|tel 1', title: 'Pa|ket 3', words: ['sich', 'ein', 'ei|ne', 'a|ber', 'auch', 'als', 'bei', 'noch', 'nur', 'so'] },
-    { id: 'paket4', category: 'Wortpakete', level: 'Mit|tel 2', title: 'Pa|ket 4', words: ['o|der', 'sind', 'dann', 'um', 'doch', 'mehr', 'vor', 'zum', 'schon', 'wenn'] },
-    { id: 'paket5', category: 'Wortpakete', level: 'Schwe|rer 1', title: 'Pa|ket 5', words: ['wie|der', 'im|mer', 'et|was', 'nichts', 'weil', 'jetzt', 'al|les', 'da|mit', 'selbst', 'durch'] },
-    { id: 'paket6', category: 'Wortpakete', level: 'Schwe|rer 2', title: 'Pa|ket 6', words: ['die|ses', 'wer|den', 'kön|nen', 'ha|ben', 'ma|chen', 'sehr', 'ein|mal', 'heu|te', 'ganz', 'viel'] },
-    { id: 'paket7', category: 'Wortpakete', level: 'Pro|no|men 1', title: 'Pa|ket 7', words: ['sein', 'sei|ne', 'ihr', 'ih|re', 'mein', 'mei|ne', 'dein', 'dei|ne', 'ihm', 'ihn'] },
-    { id: 'paket8', category: 'Wortpakete', level: 'Pro|no|men 2', title: 'Pa|ket 8', words: ['un|ser', 'un|se|re', 'euch', 'mich', 'dich', 'uns', 'man', 'wer', 'wo', 'wann'] },
-    { id: 'paket9', category: 'Wortpakete', level: 'Pro|fi 1', title: 'Pa|ket 9', words: ['ge|hen', 'ste|hen', 'se|hen', 'oh|ne', 'sehr', 'mehr', 'ihn', 'ih|nen', 'fah|ren', 'Jahr'] },
-    { id: 'paket10', category: 'Wortpakete', level: 'Pro|fi 2', title: 'Pa|ket 10', words: ['dann', 'denn', 'wenn', 'dass', 'muss', 'voll', 'soll', 'will', 'kann', 'Herr'] },
-    { id: 'paket11', category: 'Wortpakete', level: 'Pro|fi 3', title: 'Pa|ket 11', words: ['des|halb', 'trotz|dem', 'nach|dem', 'be|vor', 'dar|um', 'da|vor', 'da|nach', 'da|bei', 'wie|so', 'war|um'] },
-    { id: 'paket12', category: 'Wortpakete', level: 'Spe|zi|al', title: 'Pa|ket 12', words: ['wie', 'was', 'wer', 'wo', 'wann', 'war|um', 'wie|so', 'wes|halb', 'wo|hin', 'wo|her'] },
-    { id: 'paket_abc_gross', category: 'LRS', level: 'ABC', title: 'Groß|buch|sta|ben', words: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', 'Ä', 'Ö', 'Ü'] },
-    { id: 'paket_abc_klein', category: 'LRS', level: 'abc', title: 'Klein|buch|sta|ben', words: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', 'ä', 'ö', 'ü'] },
-    { id: 'paket_stolper_buchstaben', category: 'LRS', level: 'Spe|zi|al', title: 'Buch|sta|ben (H/K/W/P...)', words: ['W', 'w', 'P', 'p', 'H', 'h', 'K', 'k', 'Sp', 'sp', 'Sch', 'sch', 'St', 'st'] },
-    { id: 'paket_stolper_h', category: 'LRS', level: 'Spe|zi|al', title: 'Stol|per|steine (H)', words: ['Haus', 'Hund', 'hoch', 'hel|fen', 'Hals', 'Haar', 'Hand', 'heis|se'] },
-    { id: 'paket_stolper_k', category: 'LRS', level: 'Spe|zi|al', title: 'Stol|per|steine (K)', words: ['Kro|ko|dil', 'Kat|ze', 'klein', 'kalt', 'kom|men', 'Kopf', 'Kä|fer', 'Kind'] },
-    { id: 'paket_stolper_sp', category: 'LRS', level: 'Spe|zi|al', title: 'Stol|per|steine (Sp)', words: ['Spin|ne', 'Spa|ten', 'spu|cken', 'spie|len', 'Spaß', 'spät'] },
-    { id: 'paket_stolper_st', category: 'LRS', level: 'Spe|zi|al', title: 'Stol|per|steine (St)', words: ['Stein', 'Sta|chel', 'Stuhl', 'ste|hen', 'stark', 'Staub'] },
-    { id: 'paket_stolper_sch', category: 'LRS', level: 'Spe|zi|al', title: 'Stol|per|steine (Sch)', words: ['Schuh', 'Schlan|ge', 'schnell', 'schön', 'schla|fen', 'Schu|le', 'Schnee', 'schwarz'] },
-    { id: 'paket_stolper_mix', category: 'LRS', level: 'Spe|zi|al', title: 'Lau|te-Mix (Mit|te & An|fang)', words: ['Hund', 'Ha|se', 'se|hen', 'ge|hen', 'U|hu', 'Kat|ze', 'Pa|ket', 'Schau|kel', 'Ra|ke|te', 'Kro|ko|dil', 'Spin|ne', 'Sport', 'spie|len', 'Wes|pe', 'Knos|pe', 'Stein', 'Stern', 'stark', 'Kas|ten', 'Fens|ter', 'Post', 'Ast', 'Schu|le', 'schön', 'schnell', 'wa|schen', 'Ta|sche', 'Fla|sche', 'Tisch', 'Was|ser', 'Wol|ke', 'Lö|we', 'Mö|we', 'zwei'] },
-    { id: 'paket_lrs_silbenband', category: 'LRS', level: 'Me|tho|de', title: 'Sil|ben-Fließ|band', words: ['Ra|ke|te', 'Kro|ko|dil', 'To|ma|te', 'Scho|ko|la|de', 'Ba|na|ne', 'Lo|ko|mo|ti|ve', 'Te|le|fon'] },
-    { id: 'paket_lrs_zwillinge', category: 'LRS', level: 'Me|tho|de', title: 'Wort-Zwil|lin|ge', items: [
-        { q: 'Hund', a: 'Hand' },
-        { q: 'wo', a: 'von' },
-        { q: 'kalt', a: 'klein' },
-        { q: 'bellen', a: 'Bälle' },
-        { q: 'viel', a: 'fiel' },
-        { q: 'Haus', a: 'Maus' },
-        { q: 'braucht', a: 'Bauch' },
-        { q: 'wird', a: 'wir' },
-        { q: 'Kind', a: 'Rind' },
-        { q: 'sind', a: 'Sand' }
-    ]},
-    { id: 'paket_lrs_luecken', category: 'LRS', level: 'Me|tho|de', title: 'Buch|sta|ben|dieb', items: [
-        { q: 'Sch_le', a: 'Schule' },
-        { q: 'Sp_ele', a: 'Spiele' },
-        { q: 'B_ume', a: 'Bäume' },
-        { q: 'K_tze', a: 'Katze' },
-        { q: 'H_nd', a: 'Hund' },
-        { q: 'L_mp_', a: 'Lampe' },
-        { q: 'F_hrr_d', a: 'Fahrrad' },
-        { q: 'W_sser', a: 'Wasser' }
-    ]},
-    { id: 'paket_lesetexte', category: 'Geschichten', level: 'Le|sen', title: 'Tier-Aben|teu|er', words: [] }
-];
-
-const letterDictionary = {
-    'A': ['🍎 Apfel', '🐒 Affe', '🚗 Auto'],
-    'B': ['🐻 Bär', '🍌 Banane', '🚌 Bus'],
-    'C': ['🤡 Clown', '💻 Computer', '🏕️ Camping'],
-    'D': ['🐬 Delfin', '🦕 Dino', '🍩 Donut'],
-    'E': ['🐘 Elefant', '🍓 Erdbeere', '🦆 Ente'],
-    'F': ['🐟 Fisch', '🐸 Frosch', '🦊 Fuchs'],
-    'G': ['🦒 Giraffe', '🎸 Gitarre', '🎁 Geschenk'],
-    'H': ['🏠 Haus', '🐶 Hund', '✋ Hand'],
-    'I': ['🦔 Igel', '🏝️ Insel', '💡 Idee'],
-    'J': ['🐆 Jaguar', '👖 Jeans', '🪀 Jojo'],
-    'K': ['🐊 Krokodil', '👑 Krone', '🐱 Katze'],
-    'L': ['🦁 Löwe', '🍭 Lutscher', '🪜 Leiter'],
-    'M': ['🐭 Maus', '🌙 Mond', '🏍️ Motorrad'],
-    'N': ['🦛 Nashorn', '🍝 Nudeln', '🥜 Nuss'],
-    'O': ['🐙 Oktopus', '🍊 Orange', '👂 Ohr'],
-    'P': ['🐧 Pinguin', '🍕 Pizza', '🍄 Pilz'],
-    'Q': ['🪼 Qualle', '🐸 Quak', '⬜ Quadrat'],
-    'R': ['🚀 Rakete', '🌹 Rose', '🌧️ Regen'],
-    'S': ['☀️ Sonne', '🚢 Schiff', '🐍 Schlange'],
-    'T': ['🐯 Tiger', '🍅 Tomate', '🚜 Traktor'],
-    'U': ['🦉 Uhu', '🕰️ Uhr', '🛸 UFO'],
-    'V': ['🐦 Vogel', '🌋 Vulkan', '🧛 Vampir'],
-    'W': ['🌊 Wellen', '🍉 Wassermelone', '☁️ Wolke'],
-    'X': ['🎷 Xylophon'],
-    'Y': ['🧘 Yoga', '🛥️ Yacht'],
-    'Z': ['🦓 Zebra', '🍋 Zitrone', '⛺ Zelt'],
-    'Ä': ['🍏 Äpfel', '🌿 Äste'],
-    'Ö': ['🛢️ Öl', '🚪 Öffnen'],
-    'Ü': ['🎁 Überraschung'],
-    'SP': ['⛏️ Spaten', '🕷️ Spinne', '👻 Spuk'],
-    'ST': ['🪨 Stein', '🌵 Stachel', '🌟 Stern'],
-    'SCH': ['✂️ Schere', '🎒 Schule', '🐍 Schlange']
+// App State
+let appData = {
+  lists: [
+    { id: 'list_1', name: 'Standard Liste' }
+  ],
+  groups: {
+    'list_1': []
+  },
+  items: {
+    'list_1': [
+      { id: 'item_1', text: 'Äpfel', done: false, groupId: null },
+      { id: 'item_2', text: 'Brot', done: false, groupId: null }
+    ]
+  },
+  currentListId: 'list_1'
 };
 
-const wordDictionary = {
-    'haus': '🏠 Haus',
-    'hund': '🐶 Hund',
-    'hoch': '⬆️ hoch',
-    'helfen': '🤝 helfen',
-    'hals': '🦒 Hals',
-    'haar': '💇 Haar',
-    'hand': '✋ Hand',
-    'heisse': '🔥 heiße',
-    'krokodil': '🐊 Krokodil',
-    'katze': '🐱 Katze',
-    'klein': '🐜 klein',
-    'kalt': '❄️ kalt',
-    'kommen': '🚶 kommen',
-    'kopf': '🗣️ Kopf',
-    'käfer': '🐞 Käfer',
-    'kind': '🧒 Kind',
-    'spinne': '🕷️ Spinne',
-    'spaten': '⛏️ Spaten',
-    'spucken': '💦 spucken',
-    'spielen': '🎲 spielen',
-    'spaß': '🥳 Spaß',
-    'spät': '⏰ spät',
-    'stein': '🪨 Stein',
-    'stachel': '🌵 Stachel',
-    'stuhl': '🪑 Stuhl',
-    'stehen': '🧍 stehen',
-    'stark': '💪 stark',
-    'staub': '🧹 Staub',
-    'schuh': '👞 Schuh',
-    'schlange': '🐍 Schlange',
-    'schnell': '🏎️ schnell',
-    'schön': '✨ schön',
-    'schlafen': '😴 schlafen',
-    'schule': '🎒 Schule',
-    'schnee': '⛄ Schnee',
-    'schwarz': '⬛ schwarz',
-    'wellen': '🌊 Wellen',
-    'pinguin': '🐧 Pinguin',
-    'wasser': '💧 Wasser'
+let collapsedGroups = {}; // store locally
+
+// Initialize Firebase
+const firebaseConfig = {
+  databaseURL: "https://einkaufsliste-15d81-default-rtdb.europe-west1.firebasedatabase.app/"
 };
-function generateMathPackages() {
-    const packages = [];
-    for (let logic = 1; logic <= 10; logic++) {
-        let items = [];
-        for (let base = 1; base <= 10; base++) {
-            items.push({ q: `${base} x ${logic} = `, a: (base * logic).toString() });
-        }
-        packages.push({
-            id: `mathe${logic}`,
-            level: '1x1',
-            title: `${logic}er Reihe`,
-            items: items
-        });
-    }
-    // Profi-Mix
-    let profiItems = [];
-    for(let i=0; i<10; i++){
-        let factorA = Math.floor(Math.random() * 10) + 1;
-        let factorB = Math.floor(Math.random() * 10) + 1;
-        profiItems.push({ q: `${factorA} x ${factorB} = `, a: (factorA * factorB).toString() });
-    }
-    packages.push({
-        id: `mathe_profi`,
-        level: 'Profi',
-        title: `Mix (Zufall)`,
-        items: profiItems
-    });
+firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
+const dbRef = database.ref('shopsync_data');
 
-    // Zehner Ergänzen
-    let ergaenzenItems = [];
-    let possibleTargets = [20, 30, 40, 50, 60, 70, 80, 90, 100];
-    for(let i=0; i<10; i++) {
-        let target = possibleTargets[Math.floor(Math.random() * possibleTargets.length)];
-        let startNum = Math.floor(Math.random() * (target - 1)) + 1;
-        let missing = target - startNum;
-        ergaenzenItems.push({ q: `${startNum} + _ = ${target}`, a: missing.toString() });
-    }
-    packages.push({
-        id: `mathe_ergaenzen`,
-        level: 'Kopfrechnen',
-        title: `Zehner ergänzen`,
-        items: ergaenzenItems
-    });
-
-    // Zehnerübergang Plus
-    let zehnerPlusItems = [
-        { q: "8 + 5 = ", a: "13" },
-        { q: "7 + 4 = ", a: "11" },
-        { q: "9 + 6 = ", a: "15" },
-        { q: "6 + 5 = ", a: "11" },
-        { q: "8 + 3 = ", a: "11" },
-        { q: "7 + 6 = ", a: "13" },
-        { q: "9 + 4 = ", a: "13" },
-        { q: "5 + 7 = ", a: "12" },
-        { q: "8 + 7 = ", a: "15" },
-        { q: "9 + 2 = ", a: "11" }
-    ];
-    packages.push({ id: `mathe_z_plus`, level: 'Zehner', title: `Übergang (+)`, items: zehnerPlusItems });
-
-    // Zehnerübergang Minus
-    let zehnerMinusItems = [
-        { q: "13 - 5 = ", a: "8" },
-        { q: "11 - 4 = ", a: "7" },
-        { q: "15 - 6 = ", a: "9" },
-        { q: "11 - 5 = ", a: "6" },
-        { q: "12 - 3 = ", a: "9" },
-        { q: "13 - 6 = ", a: "7" },
-        { q: "14 - 9 = ", a: "5" },
-        { q: "12 - 7 = ", a: "5" },
-        { q: "15 - 7 = ", a: "8" },
-        { q: "11 - 2 = ", a: "9" }
-    ];
-    packages.push({ id: `mathe_z_minus`, level: 'Zehner', title: `Übergang (-)`, items: zehnerMinusItems });
-
-    // 20er Übergang Plus
-    let zwanzigerPlusItems = [
-        { q: "18 + 5 = ", a: "23" },
-        { q: "17 + 4 = ", a: "21" },
-        { q: "19 + 6 = ", a: "25" },
-        { q: "16 + 5 = ", a: "21" },
-        { q: "18 + 3 = ", a: "21" },
-        { q: "17 + 6 = ", a: "23" },
-        { q: "19 + 4 = ", a: "23" },
-        { q: "15 + 7 = ", a: "22" },
-        { q: "18 + 7 = ", a: "25" },
-        { q: "19 + 2 = ", a: "21" }
-    ];
-    packages.push({ id: `mathe_z20_plus`, level: 'Zwanziger', title: `Übergang (+)`, items: zwanzigerPlusItems });
-
-    // 20er Übergang Minus
-    let zwanzigerMinusItems = [
-        { q: "23 - 5 = ", a: "18" },
-        { q: "21 - 4 = ", a: "17" },
-        { q: "25 - 6 = ", a: "19" },
-        { q: "21 - 5 = ", a: "16" },
-        { q: "22 - 3 = ", a: "19" },
-        { q: "23 - 6 = ", a: "17" },
-        { q: "24 - 9 = ", a: "15" },
-        { q: "22 - 7 = ", a: "15" },
-        { q: "25 - 7 = ", a: "18" },
-        { q: "21 - 2 = ", a: "19" }
-    ];
-    packages.push({ id: `mathe_z20_minus`, level: 'Zwanziger', title: `Übergang (-)`, items: zwanzigerMinusItems });
-
-    return packages;
-}
-const mathPackages = generateMathPackages();
-
-// --- Application State ---
-let englishPackages = JSON.parse(localStorage.getItem('custom_english_packages') || '[]');
-let isMultipleChoice = false;
-let currentEnglishDir = 'de-en';
-let currentSubject = 'deutsch';
-let currentCategory = null; 
-let currentPackage = null;
-let wordIndex = 0;
-let startTime = 0;
+let isIncomingFirebaseUpdate = false;
+let editingItemId = null;
+let revivingItemId = null;
 let recognition = null;
-let isTrainingActive = false;
-let currentInputMode = 'mic';
-let currentAttempts = 0;
-let failedTasks = [];
-let wordStats = [];
-let currentWordStartTime = 0;
-let useBlitzlicht = localStorage.getItem('blitzlesen_useBlitzlicht') === 'true' || false;
-let blitzTimeout = null;
+let isRecording = false;
+let sortableInstances = [];
 
-// --- DOM Elements ---
-const screens = {
-    subjects: document.getElementById('screen-subjects'),
-    start: document.getElementById('screen-start'),
-    training: document.getElementById('screen-training'),
-    result: document.getElementById('screen-result'),
-    'vocab-editor': document.getElementById('screen-vocab-editor'),
-    reading: document.getElementById('screen-reading'),
-    review: document.getElementById('screen-review')
+// DOM Elements
+const elements = {
+  listSelector: document.getElementById('listSelector'),
+  addListBtn: document.getElementById('addListBtn'),
+  currentListName: document.getElementById('currentListName'),
+  printListName: document.getElementById('printListName'),
+  resetListBtn: document.getElementById('resetListBtn'),
+  printBtn: document.getElementById('printBtn'),
+  deleteListBtn: document.getElementById('deleteListBtn'),
+  addGroupBtn: document.getElementById('addGroupBtn'),
+  newItemInput: document.getElementById('newItemInput'),
+  newItemGroupSelect: document.getElementById('newItemGroupSelect'),
+  addItemBtn: document.getElementById('addItemBtn'),
+  micBtn: document.getElementById('micBtn'),
+  groupsContainer: document.getElementById('groupsContainer'),
+  archiveSection: document.getElementById('archiveSection'),
+  archiveHeader: document.getElementById('archiveHeader'),
+  archiveToggleIcon: document.getElementById('archiveToggleIcon'),
+  archiveCount: document.getElementById('archiveCount'),
+  archiveList: document.getElementById('archiveList'),
+  trashZone: document.getElementById('trashZone'),
+  newListModal: document.getElementById('newListModal'),
+  newListNameInput: document.getElementById('newListNameInput'),
+  cancelListBtn: document.getElementById('cancelListBtn'),
+  confirmListBtn: document.getElementById('confirmListBtn'),
+  newGroupModal: document.getElementById('newGroupModal'),
+  newGroupNameInput: document.getElementById('newGroupNameInput'),
+  cancelGroupBtn: document.getElementById('cancelGroupBtn'),
+  confirmGroupBtn: document.getElementById('confirmGroupBtn'),
+  editItemModal: document.getElementById('editItemModal'),
+  editItemNameInput: document.getElementById('editItemNameInput'),
+  cancelEditBtn: document.getElementById('cancelEditBtn'),
+  confirmEditBtn: document.getElementById('confirmEditBtn'),
+  reviveItemModal: document.getElementById('reviveItemModal'),
+  reviveItemGroupSelect: document.getElementById('reviveItemGroupSelect'),
+  cancelReviveBtn: document.getElementById('cancelReviveBtn'),
+  confirmReviveBtn: document.getElementById('confirmReviveBtn')
 };
-const packagesContainer = document.getElementById('packages-container');
-const currentWordEl = document.getElementById('current-word');
-const progressBar = document.getElementById('progress-bar');
-const btnCancel = document.getElementById('btn-cancel');
-const micStatus = document.getElementById('mic-status');
-const btnNextManual = document.getElementById('btn-next-manual');
-const mathAnswerInput = document.getElementById('math-answer-input');
 
-// Result elements
-const resTime = document.getElementById('res-time');
-const resSpb = document.getElementById('res-spb');
-const resSpbCard = document.getElementById('res-spb-card');
-const feedbackMsg = document.getElementById('feedback-message');
-const btnRestart = document.getElementById('btn-restart-level');
-const btnBackHome = document.getElementById('btn-back-home');
-
-// --- Initialization ---
+// Initialize App
 function init() {
-    // Standard-Screen wird in HTML über .active geregelt.
-    setupSpeechRecognition();
-    
-    // Event Listeners
-    btnCancel.addEventListener('click', cancelTraining);
-    btnNextManual.addEventListener('click', () => { if (isTrainingActive) nextWord(); });
-    btnRestart.onclick = () => startTraining(currentPackage.id);
-    btnBackHome.onclick = () => showScreen('start');
-    
-    if (mathAnswerInput) {
-        mathAnswerInput.addEventListener('input', () => {
-            handleAnswerSubmission(false);
-        });
-        
-        mathAnswerInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                handleAnswerSubmission(true);
-            }
-        });
-    }
-    
-    const mathAnswerForm = document.getElementById('math-answer-form');
-    if (mathAnswerForm) {
-        mathAnswerForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            handleAnswerSubmission(true);
-        });
-    }
-    
-    const blitzToggle = document.getElementById('deutsch-blitz-toggle');
-    if (blitzToggle) {
-        blitzToggle.checked = useBlitzlicht;
-        blitzToggle.addEventListener('change', (e) => {
-            useBlitzlicht = e.target.checked;
-            localStorage.setItem('blitzlesen_useBlitzlicht', useBlitzlicht);
-        });
-    }
+  loadData();
+  setupEventListeners();
+  setupSpeechRecognition();
 }
 
-function handleAnswerSubmission(isExplicitSubmit) {
-    if (!isTrainingActive || currentInputMode !== 'keyboard') return;
-    if (currentSubject === 'englisch' && isMultipleChoice) return;
-    
-    let targetTxt = '';
-    if (currentSubject === 'deutsch') targetTxt = currentPackage.words[wordIndex];
-    else if (currentSubject === 'mathe') targetTxt = currentPackage.items[wordIndex].a;
-    else if (currentSubject === 'englisch') targetTxt = currentEnglishDir === 'de-en' ? currentPackage.items[wordIndex].a : currentPackage.items[wordIndex].q;
-    
-    let currentVal = mathAnswerInput.value.trim().toLowerCase();
-    
-    if (!currentVal) return;
-
-    let isCorrect = currentSubject === 'mathe' 
-        ? currentVal.replace(/\s+/g, '') === targetTxt.toString().toLowerCase()
-        : currentVal === targetTxt.toString().toLowerCase();
-
-    if (currentSubject === 'deutsch' && currentPackage.id === 'paket_krokodil') {
-        const t = targetTxt.toLowerCase();
-        if (t === 'k') isCorrect = currentVal === 'krokodil';
-        if (t === 'h') isCorrect = currentVal === 'haus' || currentVal === 'hals' || currentVal === 'hoch';
-    }
-
-    if (isCorrect) {
-        // Richtig
-        mathAnswerInput.style.borderColor = "var(--secondary)";
-        mathAnswerInput.style.color = "var(--secondary)";
-        mathAnswerInput.disabled = true;
-        setTimeout(() => {
-            nextWord();
-        }, 400);
-    } else if (isExplicitSubmit) {
-        // Falsch (nur bei Enter werten)
-        currentAttempts++;
-        if (currentAttempts >= 3) {
-            // Nach 3 Versuchen aufgeben
-            failedTasks.push(currentSubject === 'deutsch' ? {q: currentPackage.words[wordIndex], a: currentPackage.words[wordIndex]} : (currentSubject === 'englisch' ? {q: currentWordEl.textContent, a: targetTxt} : currentPackage.items[wordIndex]));
-            mathAnswerInput.style.borderColor = "#EF4444";
-            mathAnswerInput.style.color = "#EF4444";
-            mathAnswerInput.value = targetTxt; // Lösung kurz zeigen
-            mathAnswerInput.disabled = true;
-            setTimeout(() => {
-                nextWord();
-            }, 1500);
-        } else {
-            // Versuch falsch, aber noch Chancen
-            mathAnswerInput.style.borderColor = "#EF4444";
-            mathAnswerInput.style.color = "#EF4444";
-            mathAnswerInput.disabled = true;
-            setTimeout(() => {
-                mathAnswerInput.style.borderColor = "var(--primary)";
-                mathAnswerInput.style.color = "var(--primary)";
-                mathAnswerInput.value = '';
-                mathAnswerInput.disabled = false;
-                mathAnswerInput.focus();
-            }, 500);
-        }
-    }
+function normalizeItemText(str) {
+  return (str || '').trim().replace(/[.,!?:;]+$/, '').toLowerCase();
 }
 
-window.openVocabEditor = function() {
-    document.getElementById('vocab-list-title').value = '';
-    const container = document.getElementById('vocab-rows-container');
-    container.innerHTML = '';
-    addVocabRow(); addVocabRow(); addVocabRow();
-    showScreen('vocab-editor');
-}
-
-window.autoTranslate = async function(enInputEl) {
-    const enWord = enInputEl.value.trim();
-    if (!enWord) return;
-    
-    const row = enInputEl.closest('.vocab-row');
-    const deInputEl = row.querySelector('.vocab-de');
-    
-    // Nur übersetzen, wenn das deutsche Feld noch leer ist
-    if (deInputEl.value.trim() !== '') return;
-    
-    const oldPlaceholder = deInputEl.placeholder;
-    deInputEl.placeholder = "Übersetze...";
-    try {
-        const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(enWord)}&langpair=en|de`);
-        const data = await res.json();
-        if (data && data.responseData && data.responseData.translatedText) {
-            deInputEl.value = data.responseData.translatedText;
-        }
-    } catch(e) {
-        console.error("Translation error", e);
-    } finally {
-        deInputEl.placeholder = oldPlaceholder;
-    }
-}
-
-window.addVocabRow = function(de = '', en = '') {
-    const container = document.getElementById('vocab-rows-container');
-    const row = document.createElement('div');
-    row.className = 'vocab-row';
-    row.innerHTML = `
-        <input type="text" class="vocab-input vocab-en" placeholder="Englisch" value="${en}" onblur="autoTranslate(this)">
-        <input type="text" class="vocab-input vocab-de" placeholder="Deutsch" value="${de}">
-        <button class="vocab-delete-btn" onclick="this.parentElement.remove()">🗑️</button>
-    `;
-    container.appendChild(row);
-}
-
-window.saveVocabPackage = function() {
-    const title = document.getElementById('vocab-list-title').value.trim();
-    if (!title) return alert("Bitte vergib einen Namen für die Liste.");
-    const rows = document.querySelectorAll('.vocab-row');
-    let items = [];
-    rows.forEach(row => {
-        const de = row.querySelector('.vocab-de').value.trim();
-        const en = row.querySelector('.vocab-en').value.trim();
-        if (de && en) items.push({ q: de, a: en });
-    });
-    if (items.length < 4) return alert("Bitte trage mindestens 4 Vokabelpaare ein (für Multiple Choice benötigt).");
-    
-    englishPackages.push({
-        id: 'vocab_' + Date.now(),
-        level: 'Eigene Liste',
-        title: title,
-        items: items
-    });
-    localStorage.setItem('custom_english_packages', JSON.stringify(englishPackages));
-    openSubject('englisch');
-}
-
-window.saveCustomDeutschPackage = function() {
-    const title = document.getElementById('custom-de-title').value.trim();
-    if (!title) return alert("Bitte vergib einen Namen für das Paket.");
-    const wordsRaw = document.getElementById('custom-de-words').value;
-    // Split by comma or newline, trim, and filter out empty
-    const words = wordsRaw.split(/[,\\n]+/).map(w => w.trim()).filter(w => w.length > 0);
-    
-    if (words.length < 3) return alert("Bitte trage mindestens 3 Wörter ein.");
-    
-    const newPkg = {
-        id: 'custom_de_' + Date.now(),
-        category: 'LRS',
-        level: 'Eigene',
-        title: title,
-        words: words
-    };
-    
-    customDePackages.push(newPkg);
-    localStorage.setItem('custom_de_packages', JSON.stringify(customDePackages));
-    wordPackages.push(newPkg);
-    
-    document.getElementById('custom-de-title').value = '';
-    document.getElementById('custom-de-words').value = '';
-    openSubject('deutsch');
-    currentCategory = 'LRS';
-    renderPackages();
-}
-
-window.exportData = function() {
-    const dataToExport = {};
-    for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (key.startsWith('blitzlesen_') || key.startsWith('custom_') || key.startsWith('lastCompleted_') || key === 'leseabenteuer_chapter') {
-            dataToExport[key] = localStorage.getItem(key);
-        }
-    }
-    const jsonStr = JSON.stringify(dataToExport, null, 2);
-    const blob = new Blob([jsonStr], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    
-    const a = document.createElement('a');
-    a.href = url;
-    const dateStr = new Date().toISOString().split('T')[0];
-    a.download = `LernApp_Fortschritt_${dateStr}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-}
-
-window.importData = function() {
-    const input = document.createElement('input');
-    input.type = 'file';
-    input.accept = '.json';
-    input.onchange = function(e) {
-        const file = e.target.files[0];
-        if (!file) return;
-        
-        const reader = new FileReader();
-        reader.onload = function(event) {
-            try {
-                const data = JSON.parse(event.target.result);
-                for (const key in data) {
-                    localStorage.setItem(key, data[key]);
-                }
-                alert("Erfolgreich importiert! Die App wird neu geladen.");
-                location.reload();
-            } catch(err) {
-                alert("Fehler beim Lesen der Datei. Ist es die richtige Sicherungs-Datei?");
-            }
-        };
-        reader.readAsText(file);
-    };
-    input.click();
-}
-
-window.handleMCAnswer = function(btn, selectedVal, targetAns) {
-    if (!isTrainingActive) return;
-    const allBtns = document.querySelectorAll('.mc-btn');
-    allBtns.forEach(b => b.disabled = true);
-    
-    if (selectedVal === targetAns) {
-        btn.classList.add('correct');
-        setTimeout(() => nextWord(), 600);
-    } else {
-        btn.classList.add('wrong');
-        currentAttempts++;
-        const correctBtn = Array.from(allBtns).find(b => b.textContent === targetAns);
-        
-        if (currentAttempts >= 3) {
-            failedTasks.push({ q: currentWordEl.textContent, a: targetAns });
-            if (correctBtn) correctBtn.classList.add('correct');
-            setTimeout(() => nextWord(), 1500);
-        } else {
-            setTimeout(() => {
-                btn.classList.remove('wrong');
-                allBtns.forEach(b => b.disabled = false);
-            }, 600);
-        }
-    }
-}
-
-window.openSubject = function(subject) {
-    currentSubject = subject;
-    currentCategory = null;
-    
-    // Dynamic Header Text
-    const titleEl = document.getElementById('subject-header-title');
-    const descEl = document.getElementById('subject-header-desc');
-    if (titleEl && descEl) {
-        if (subject === 'deutsch') {
-            titleEl.textContent = '🚀 Blitzlesen';
-            descEl.textContent = 'Trainiere deinen Sichtwortschatz!';
-        } else if (subject === 'mathe') {
-            titleEl.textContent = '🔢 Das 1x1';
-            descEl.textContent = 'Lerne die Malfolgen rasend schnell!';
-        } else if (subject === 'englisch') {
-            titleEl.textContent = '🌍 Vokabeln';
-            descEl.textContent = 'Erstelle und lerne eigene Listen!';
-        }
-    }
-
-    renderPackages();
-    showScreen('start');
-}
-
-function showScreen(screenName) {
-    Object.values(screens).forEach(screen => screen.classList.remove('active'));
-    screens[screenName].classList.add('active');
-}
-
-// --- Home Screen Logic ---
-function renderPackages() {
-    const mathOptions = document.getElementById('math-options-container');
-    const englishOptions = document.getElementById('english-options-container');
-    const createVocab = document.getElementById('create-vocab-container');
-    const deutschOptions = document.getElementById('deutsch-options-container');
-    
-    if (mathOptions) mathOptions.style.display = (currentSubject === 'mathe') ? 'flex' : 'none';
-    if (englishOptions) englishOptions.style.display = (currentSubject === 'englisch') ? 'flex' : 'none';
-    if (deutschOptions) deutschOptions.style.display = (currentSubject === 'deutsch') ? 'flex' : 'none';
-    if (createVocab) createVocab.style.display = (currentSubject === 'englisch') ? 'block' : 'none';
-
-    packagesContainer.innerHTML = '';
-    
-    if (currentSubject === 'deutsch' && !currentCategory) {
-        const folders = [
-            { id: 'Wortpakete', icon: '📁', title: 'Grundwortschatz', desc: 'Die häufigsten Wörter (Paket 1 - 12)' },
-            { id: 'LRS', icon: '🧩', title: 'LRS & Stolpersteine', desc: 'Gezieltes Training für schwere Laute' },
-            { id: 'Geschichten', icon: '📖', title: 'Geschichten', desc: 'Zusammenhängende Texte lesen' }
-        ];
-        
-        folders.forEach(folder => {
-            const card = document.createElement('div');
-            card.className = 'package-card';
-            card.style.textAlign = 'center';
-            card.style.padding = '32px 16px';
-            card.style.cursor = 'pointer';
-            card.innerHTML = `
-                <div style="font-size: 3rem; margin-bottom: 12px;">${folder.icon}</div>
-                <div style="font-size: 1.5rem; font-weight: 800; color: #1F2937;">${folder.title}</div>
-                <div style="color: #6B7280; margin-top: 8px;">${folder.desc}</div>
-            `;
-            card.onclick = () => {
-                currentCategory = folder.id;
-                renderPackages();
-            };
-            packagesContainer.appendChild(card);
-        });
-        return;
-    }
-    
-    if (currentSubject === 'deutsch' && currentCategory) {
-        const backBtn = document.createElement('button');
-        backBtn.className = 'btn-secondary';
-        backBtn.style.gridColumn = '1 / -1';
-        backBtn.style.marginBottom = '16px';
-        backBtn.style.justifySelf = 'start';
-        backBtn.innerHTML = '⬅️ Zurück zur Ordner-Übersicht';
-        backBtn.onclick = () => {
-            currentCategory = null;
-            renderPackages();
-        };
-        packagesContainer.appendChild(backBtn);
-        
-        if (currentCategory === 'LRS') {
-            const addBtn = document.createElement('button');
-            addBtn.className = 'btn-primary';
-            addBtn.style.gridColumn = '1 / -1';
-            addBtn.style.marginBottom = '24px';
-            addBtn.innerHTML = '+ Eigene Stolper-Wörter hinzufügen';
-            addBtn.onclick = () => showScreen('custom-deutsch');
-            packagesContainer.appendChild(addBtn);
-        }
-    }
-    
-    let activePackages = currentSubject === 'deutsch' ? wordPackages : (currentSubject === 'mathe' ? mathPackages : englishPackages);
-    
-    if (currentSubject === 'deutsch' && currentCategory) {
-        activePackages = activePackages.filter(p => p.category === currentCategory);
-    }
-    
-    activePackages.forEach(pkg => {
-        const bestDataRaw = localStorage.getItem(`blitzlesen_${pkg.id}`);
-        let statsHtml = '';
-        
-        if (bestDataRaw) {
-            const parsed = JSON.parse(bestDataRaw);
-            if (currentSubject === 'deutsch' && parsed.spb) {
-                statsHtml = `<div class="pack-stats">Bestwert: ${parsed.spb.toFixed(2)} spB</div>`;
-            } else if (currentSubject === 'mathe' && parsed.time) {
-                statsHtml = `<div class="pack-stats">Rekord: ${parsed.time.toFixed(1)} s</div>`;
-            }
-        }
-        
-        const playCount = parseInt(localStorage.getItem(`blitzlesen_${pkg.id}_count`) || '0');
-        if (playCount > 0) {
-            statsHtml += `<div style="font-size: 0.85rem; color: #6B7280; margin-top: 4px; font-weight: bold;">🔄 ${playCount}x geübt</div>`;
-        } else {
-            statsHtml += `<div style="font-size: 0.85rem; color: #9CA3AF; margin-top: 4px; font-weight: normal;">🔄 Noch nicht geübt</div>`;
-        }
-        
-        let previewTxt = '';
-        if(currentSubject === 'deutsch'){
-            if (pkg.words) {
-                previewTxt = pkg.words.slice(0, 3).join(', ').replace(/\|/g, '') + '...';
-            } else if (pkg.items) {
-                previewTxt = pkg.items.slice(0, 3).map(i => i.q.replace(/_/g, '')).join(', ') + '...';
-            }
-        } else if(currentSubject === 'mathe') {
-            previewTxt = pkg.items.slice(0, 3).map(i => i.q.replace(' = ','')).join(', ') + '...';
-        } else {
-            previewTxt = pkg.items.slice(0, 3).map(i => `${i.q} ➔ ${i.a}`).join(', ') + '...';
-        }
-
-        const lastCompletedRaw = localStorage.getItem(`lastCompleted_${pkg.id}`);
-        let completedTodayBadge = '';
-        if (lastCompletedRaw) {
-            const lastCompletedDate = new Date(lastCompletedRaw);
-            const today = new Date();
-            if (lastCompletedDate.setHours(0,0,0,0) === today.setHours(0,0,0,0)) {
-                completedTodayBadge = `<div style="background: #D1FAE5; color: #047857; font-size: 0.8rem; padding: 4px 8px; border-radius: 8px; font-weight: bold; margin-bottom: 8px; display: inline-block;">✅ Heute geübt</div>`;
-            }
-        }
-
-        const card = document.createElement('div');
-        card.className = 'package-card';
-        card.innerHTML = `
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%;">
-                <div>
-                    ${completedTodayBadge}
-                    <div class="pack-level">${(pkg.level || '').replace(/\|/g, '')}</div>
-                    <div class="pack-title">${(pkg.title || '').replace(/\|/g, '')}</div>
-                    <div class="pack-preview">${previewTxt}</div>
-                </div>
-                ${currentSubject === 'englisch' ? `<button class="btn-print" onclick="event.stopPropagation(); window.openPrintDialog('${pkg.id}')" title="Liste drucken">🖨️</button>` : ''}
-            </div>
-            ${statsHtml}
-        `;
-        
-        if (currentSubject === 'englisch' || pkg.id.startsWith('custom_de_')) {
-            const delBtn = document.createElement('button');
-            delBtn.className = 'btn-delete';
-            delBtn.innerHTML = '🗑️';
-            delBtn.onclick = (e) => {
-                e.stopPropagation();
-                if (confirm('Liste wirklich löschen?')) {
-                    if (currentSubject === 'englisch') {
-                        englishPackages = englishPackages.filter(p => p.id !== pkg.id);
-                        localStorage.setItem('custom_english_packages', JSON.stringify(englishPackages));
-                    } else {
-                        customDePackages = customDePackages.filter(p => p.id !== pkg.id);
-                        localStorage.setItem('custom_de_packages', JSON.stringify(customDePackages));
-                        wordPackages = wordPackages.filter(p => p.id !== pkg.id);
-                    }
-                    renderPackages();
-                }
-            };
-            card.appendChild(delBtn);
-        }
-        
-        card.onclick = () => startTraining(pkg.id);
-        packagesContainer.appendChild(card);
-    });
-}
-
-// --- Reading Mode Logic ---
-let currentChapterIndex = 0;
-
-window.initReadingMode = function() {
-    currentPackage = wordPackages.find(p => p.id === 'paket_lesetexte');
-    const savedIndex = localStorage.getItem('leseabenteuer_chapter');
-    currentChapterIndex = savedIndex ? parseInt(savedIndex) : 0;
-    
-    if (typeof storyChapters === 'undefined') {
-        alert("Fehler: Geschichten konnten nicht geladen werden.");
-        return;
-    }
-    
-    if (currentChapterIndex >= storyChapters.length) {
-        currentChapterIndex = 0;
-    }
-    
-    renderChapter(currentChapterIndex);
-    showScreen('reading');
-}
-
-let useSyllableColors = true; // State for syllable coloring
-
-window.colorizeSyllables = function(text) {
-    if (!text.includes('|')) return text;
-    return text.replace(/[a-zA-ZäöüÄÖÜß|]+/g, function(match) {
-        if (!match.includes('|')) return match;
-        const syllables = match.split('|');
-        let html = '';
-        syllables.forEach((syl, i) => {
-            html += `<span class="s${(i % 2) + 1}">${syl}</span>`;
-        });
-        return html;
-    });
-}
-
-window.renderChapter = function(index) {
-    const chapter = storyChapters[index];
-    
-    let titleHtml = chapter.title;
-    let textHtml = chapter.text;
-    
-    if (useSyllableColors) {
-        titleHtml = colorizeSyllables(titleHtml);
-        textHtml = colorizeSyllables(textHtml);
-    } else {
-        titleHtml = titleHtml.replace(/\|/g, '');
-        textHtml = textHtml.replace(/\|/g, '');
-    }
-    
-    document.getElementById('reading-title').innerHTML = titleHtml;
-    const formattedText = textHtml.split('\\n').map(p => `<p style="margin-bottom: 1em;">${p}</p>`).join('');
-    document.getElementById('reading-content').innerHTML = formattedText;
-}
-
-window.nextChapter = function() {
-    currentChapterIndex++;
-    if (currentChapterIndex >= storyChapters.length) {
-        currentChapterIndex = 0;
-    }
-    localStorage.setItem('leseabenteuer_chapter', currentChapterIndex);
-    renderChapter(currentChapterIndex);
-    document.getElementById('reading-content').scrollTo(0, 0);
-}
-
-window.prevChapter = function() {
-    currentChapterIndex--;
-    if (currentChapterIndex < 0) {
-        currentChapterIndex = storyChapters.length - 1;
-    }
-    localStorage.setItem('leseabenteuer_chapter', currentChapterIndex);
-    renderChapter(currentChapterIndex);
-    document.getElementById('reading-content').scrollTo(0, 0);
-}
-
-window.finishReading = function() {
-    localStorage.setItem('leseabenteuer_chapter', currentChapterIndex + 1);
-    localStorage.setItem(`lastCompleted_paket_lesetexte`, new Date().toISOString());
-    
-    let playCount = parseInt(localStorage.getItem(`blitzlesen_paket_lesetexte_count`) || '0');
-    localStorage.setItem(`blitzlesen_paket_lesetexte_count`, playCount + 1);
-    
-    triggerConfetti(2000);
-    setTimeout(() => openSubject('deutsch'), 2500);
-}
-
-window.printReading = function() {
-    const chapter = storyChapters[currentChapterIndex];
-    let titleHtml = chapter.title;
-    let textHtml = chapter.text;
-    
-    if (useSyllableColors) {
-        titleHtml = colorizeSyllables(titleHtml);
-        textHtml = colorizeSyllables(textHtml);
-    } else {
-        titleHtml = titleHtml.replace(/\|/g, '');
-        textHtml = textHtml.replace(/\|/g, '');
-    }
-
-    const formattedText = textHtml.split('\n').map(p => `<p style="margin-bottom: 1em;">${p}</p>`).join('');
-    
-    let html = `<h1>${titleHtml}</h1>`;
-    html += `<div style="font-size: 1.5rem; line-height: 1.8; color: black !important;">${formattedText}</div>`;
-    
-    document.getElementById('print-area').innerHTML = html;
-    document.getElementById('print-modal').style.display = 'none';
-    
-    setTimeout(() => {
-        window.print();
-    }, 100);
-}
-
-let currentPrintPkgId = null;
-window.openPrintDialog = function(pkgId) {
-    currentPrintPkgId = pkgId;
-    document.getElementById('print-modal').style.display = 'flex';
-}
-
-window.executePrint = function(mode) {
-    const pkg = englishPackages.find(p => p.id === currentPrintPkgId);
-    if (!pkg) return;
-    
-    let html = `<h1>${pkg.title}</h1>`;
-    html += `<table class="print-table">`;
-    html += `<tr><th>Englisch</th><th>Deutsch</th></tr>`;
-    
-    pkg.items.forEach(item => {
-        let enText = item.q;
-        let deText = item.a;
-        
-        if (mode === 'en-only') deText = '';
-        else if (mode === 'de-only') enText = '';
-        
-        html += `<tr><td>${enText}</td><td>${deText}</td></tr>`;
-    });
-    
-    html += `</table>`;
-    
-    document.getElementById('print-area').innerHTML = html;
-    document.getElementById('print-modal').style.display = 'none';
-    
-    setTimeout(() => {
-        window.print();
-    }, 100);
-}
-
-// --- Speech Recognition Setup ---
 function setupSpeechRecognition() {
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-        alert("Dein Browser unterstützt die Spracherkennungs-API leider nicht. Bitte benutze Google Chrome oder Safari.");
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    console.warn("Spracherkennung wird nicht unterstützt.");
+    return;
+  }
+  
+  recognition = new SpeechRecognition();
+  recognition.lang = 'de-DE';
+  recognition.continuous = false; 
+  recognition.interimResults = false;
+
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript.trim();
+    if (transcript) {
+      const groups = appData.groups[appData.currentListId] || [];
+      if (groups.length === 0) {
+        alert("Bitte erstelle zuerst eine Gruppe, bevor du Artikel hinzufügst!");
         return;
+      }
+      const groupId = elements.newItemGroupSelect.value;
+      addOrReviveItem(transcript, groupId);
     }
-    
-    recognition = new SpeechRecognition();
-    recognition.lang = 'de-DE';
-    recognition.continuous = true;
-    recognition.interimResults = true;
+  };
 
-    recognition.onresult = (event) => {
-        if (!isTrainingActive) return;
+  recognition.onstart = () => {
+    isRecording = true;
+    if(elements.micBtn) elements.micBtn.classList.add('recording');
+  };
 
-        let interimTranscript = '';
-        let finalTranscript = '';
+  recognition.onend = () => {
+    isRecording = false;
+    if(elements.micBtn) elements.micBtn.classList.remove('recording');
+  };
 
-        for (let i = event.resultIndex; i < event.results.length; ++i) {
-            if (event.results[i].isFinal) {
-                finalTranscript += event.results[i][0].transcript;
-            } else {
-                interimTranscript += event.results[i][0].transcript;
-            }
-        }
-
-        const combinedTranscript = (finalTranscript + ' ' + interimTranscript).toLowerCase().trim();
-        
-        if (combinedTranscript && micStatus) {
-            micStatus.textContent = "🎙️ " + combinedTranscript;
-        }
-        
-        if (currentSubject === 'deutsch') {
-            let targetWord = '';
-            if (currentPackage.items) {
-                targetWord = currentPackage.items[wordIndex].a.toLowerCase(); // Compare with answer
-            } else {
-                targetWord = currentPackage.words[wordIndex].toLowerCase().replace(/\|/g, '');
-            }
-            let isCorrect = combinedTranscript.includes(targetWord);
-            
-            if (currentPackage.id === 'paket_krokodil') {
-                if (targetWord === 'k') isCorrect = combinedTranscript.includes('krokodil');
-                if (targetWord === 'h') isCorrect = combinedTranscript.includes('haus') || combinedTranscript.includes('hals') || combinedTranscript.includes('hoch');
-            }
-            
-            if (currentPackage.id === 'paket_huerdenlauf_schwer') {
-                if (targetWord === 'w') isCorrect = combinedTranscript.includes('w') || combinedTranscript.includes('wellen') || combinedTranscript.includes('wasser');
-                if (targetWord === 'p') isCorrect = combinedTranscript.includes('p') || combinedTranscript.includes('pinguin') || combinedTranscript.includes('pusten');
-                if (targetWord === 'h') isCorrect = combinedTranscript.includes('h') || combinedTranscript.includes('haus') || combinedTranscript.includes('hund') || combinedTranscript.includes('hoch');
-                if (targetWord === 'k') isCorrect = combinedTranscript.includes('k') || combinedTranscript.includes('krokodil') || combinedTranscript.includes('katze');
-                if (targetWord === 'sp') isCorrect = combinedTranscript.includes('sp') || combinedTranscript.includes('schp') || combinedTranscript.includes('spinne') || combinedTranscript.includes('spuk');
-                if (targetWord === 'st') isCorrect = combinedTranscript.includes('st') || combinedTranscript.includes('scht') || combinedTranscript.includes('stein') || combinedTranscript.includes('stachel');
-                if (targetWord === 'sch') isCorrect = combinedTranscript.includes('sch') || combinedTranscript.includes('schlange') || combinedTranscript.includes('schuh');
-            }
-
-            if (isCorrect) {
-                if (currentPackage.id.startsWith('paket_huerdenlauf')) {
-                    triggerHurdleJump();
-                } else {
-                    nextWord();
-                }
-            }
-        } else if (currentSubject === 'mathe') {
-            const targetNum = currentPackage.items[wordIndex].a;
-            // The regex \b sorgt dafür, dass nur das genaue Wort/Zahl gematcht wird. Bspw fängt \b2\b nicht bei "20"
-            const regex = new RegExp(`\\b${targetNum}\\b`);
-            // Manche Handys übersetzen Zahlwörter nicht direkt in Ziffern. Hier simpel abfangen falls es nötig wird. Aber API gibt fast immer Ziffern raus!
-            if (regex.test(combinedTranscript)) {
-                nextWord();
-            }
-        }
-    };
-
-    recognition.onerror = (event) => {
-        console.warn("Speech Recognition Error:", event.error);
-        if (event.error === 'not-allowed') {
-            micStatus.textContent = "Mikrofon blockiert!";
-            micStatus.style.backgroundColor = "#FCA5A5";
-        }
-    };
-
-    recognition.onend = () => {
-        if (isTrainingActive && currentInputMode === 'mic') {
-            try { recognition.start(); } catch(e) {}
-        }
-    };
+  recognition.onerror = (event) => {
+    console.error("Speech Recognition Error:", event.error);
+    isRecording = false;
+    if(elements.micBtn) elements.micBtn.classList.remove('recording');
+  };
 }
 
-let showingSolution = false;
-let silbenIndex = 0;
-let currentSilben = [];
+function loadData() {
+  const stored = localStorage.getItem('shopsync_data');
+  if (stored) {
+    appData = JSON.parse(stored);
+    ensureAppDataIntegrity();
+  }
 
-// --- Training Logic ---
-function startTraining(packageId) {
-    wordStats = [];
-    failedTasks = [];
-    currentAttempts = 0;
-    showingSolution = false;
-    silbenIndex = 0;
-    currentSilben = [];
-    
-    if (packageId === 'paket_lesetexte') {
-        initReadingMode();
-        return;
+  dbRef.on('value', (snapshot) => {
+    const data = snapshot.val();
+    if (data) {
+      isIncomingFirebaseUpdate = true;
+      appData = data;
+      ensureAppDataIntegrity();
+      localStorage.setItem('shopsync_data', JSON.stringify(appData));
+      renderApp(); 
+      setTimeout(() => { isIncomingFirebaseUpdate = false; }, 50);
     }
+  });
+}
 
-    if (currentSubject === 'deutsch') {
-        let pkg = wordPackages.find(p => p.id === packageId);
-        
+function ensureAppDataIntegrity() {
+  if (!appData) appData = { lists: [], groups: {}, items: {}, currentListId: null };
+  if (!appData.lists) appData.lists = [];
+  if (!appData.groups) appData.groups = {};
+  if (!appData.items) appData.items = {};
+  
+  if (appData.lists.length === 0) {
+    const id = 'list_default';
+    appData.lists.push({ id, name: 'Meine Liste' });
+    appData.groups[id] = [];
+    appData.items[id] = [];
+    appData.currentListId = id;
+  }
 
-        currentPackage = { ...pkg, words: pkg.words ? [...pkg.words] : undefined, items: pkg.items ? [...pkg.items] : undefined };
-        
-        let arr = currentPackage.words || currentPackage.items;
-        if (arr) {
-            for (let i = arr.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [arr[i], arr[j]] = [arr[j], arr[i]];
-            }
-        }
-    } else if (currentSubject === 'mathe') {
-        // Bei Mathe mischen wir das Profi Paket und Ergänzen immer neu, wenn es aufgerufen wird.
-        if(packageId === 'mathe_profi' || packageId === 'mathe_ergaenzen') {
-            const pkgs = generateMathPackages();
-            currentPackage = pkgs.find(p => p.id === packageId);
+  let migrated = false;
+  appData.lists.forEach(l => {
+    if (!appData.groups[l.id]) appData.groups[l.id] = [];
+    if (!appData.items[l.id]) appData.items[l.id] = [];
+    
+    // Migrate: All active items without a group go to archive
+    appData.items[l.id].forEach(item => {
+      if (!item.done && (!item.groupId || item.groupId === 'unassigned')) {
+        item.done = true;
+        item.groupId = null;
+        migrated = true;
+      }
+    });
+
+    // Deduplication: Clean up duplicate items (case-insensitive)
+    const seenActive = new Set();
+    const seenArchived = new Set();
+    const cleanItems = [];
+
+    // Pass 1: Keep unique active items
+    appData.items[l.id].forEach(item => {
+      const key = normalizeItemText(item.text);
+      if (!key) return;
+      if (!item.done) {
+        if (!seenActive.has(key)) {
+          seenActive.add(key);
+          cleanItems.push(item);
         } else {
-            let pkg = mathPackages.find(p => p.id === packageId);
-            currentPackage = { ...pkg, items: [...pkg.items] };
-            const mixToggle = document.getElementById('math-mix-toggle');
-            if (mixToggle && mixToggle.checked) {
-                for (let i = currentPackage.items.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [currentPackage.items[i], currentPackage.items[j]] = [currentPackage.items[j], currentPackage.items[i]];
-                }
-            }
+          migrated = true;
         }
-    } else if (currentSubject === 'englisch') {
-        let pkg = englishPackages.find(p => p.id === packageId);
-        currentPackage = { ...pkg, items: [...pkg.items] };
-        for (let i = currentPackage.items.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [currentPackage.items[i], currentPackage.items[j]] = [currentPackage.items[j], currentPackage.items[i]];
-        }
-        isMultipleChoice = document.getElementById('english-mc-toggle').checked;
-        const dirRadios = document.getElementsByName('english-dir');
-        for (const radio of dirRadios) {
-            if (radio.checked) currentEnglishDir = radio.value;
-        }
-    }
-    
-    wordIndex = 0;
-    isTrainingActive = true;
-    failedTasks = [];
+      }
+    });
 
-    const modeRadios = document.getElementsByName('input-mode');
-    for (const radio of modeRadios) {
-        if (radio.checked) currentInputMode = radio.value;
+    // Sort archived items so that items with a valid group come first
+    const archivedItems = appData.items[l.id].filter(i => i.done);
+    archivedItems.sort((a, b) => {
+      const aHasGroup = a.groupId && appData.groups[l.id].some(g => g.id === a.groupId) ? 1 : 0;
+      const bHasGroup = b.groupId && appData.groups[l.id].some(g => g.id === b.groupId) ? 1 : 0;
+      return bHasGroup - aHasGroup;
+    });
+
+    // Pass 2: Keep unique archived items (only if not already active)
+    archivedItems.forEach(item => {
+      const key = normalizeItemText(item.text);
+      if (!key) return;
+      if (!seenActive.has(key) && !seenArchived.has(key)) {
+        seenArchived.add(key);
+        cleanItems.push(item);
+      } else {
+        migrated = true;
+      }
+    });
+
+    if (cleanItems.length !== appData.items[l.id].length) {
+      appData.items[l.id] = cleanItems;
+      migrated = true;
     }
-    
-    // Force modes for special LRS packages
-    if (currentSubject === 'deutsch') {
-        if (packageId === 'paket_lrs_zwillinge') {
-            currentInputMode = 'mc';
-            isMultipleChoice = true;
-        } else if (packageId === 'paket_lrs_silbenband' || packageId === 'paket_lrs_luecken') {
-            currentInputMode = 'manual';
-        }
+  });
+
+  if (migrated && !isIncomingFirebaseUpdate) {
+    saveData();
+  }
+}
+
+function saveData() {
+  localStorage.setItem('shopsync_data', JSON.stringify(appData));
+  if (!isIncomingFirebaseUpdate) {
+    dbRef.set(appData).catch(err => console.error("Firebase Sync Error", err));
+  }
+}
+
+function renderApp() {
+  ensureAppDataIntegrity();
+  renderListSelector();
+  renderCurrentList();
+  
+  if (!appData.lists.find(l => l.id === appData.currentListId)) {
+    if (appData.lists.length > 0) {
+      appData.currentListId = appData.lists[0].id;
+      renderApp();
     }
-    
-    if (currentSubject === 'mathe') {
-        document.getElementById('math-answer-input').setAttribute('inputmode', 'numeric');
-        document.getElementById('math-answer-input').setAttribute('pattern', '[0-9]*');
+  }
+}
+
+function renderListSelector() {
+  elements.listSelector.innerHTML = '';
+  appData.lists.forEach(list => {
+    const opt = document.createElement('option');
+    opt.value = list.id;
+    opt.textContent = list.name;
+    if (list.id === appData.currentListId) {
+      opt.selected = true;
+    }
+    elements.listSelector.appendChild(opt);
+  });
+
+  const curr = appData.lists.find(l => l.id === appData.currentListId);
+  if (curr) {
+    elements.currentListName.textContent = curr.name;
+    elements.printListName.textContent = curr.name;
+  }
+}
+
+function populateGroupSelect(selectElement) {
+  const currentVal = selectElement.value;
+  selectElement.innerHTML = '';
+  const groups = appData.groups[appData.currentListId] || [];
+  
+  if (groups.length === 0) {
+    const opt = document.createElement('option');
+    opt.value = "";
+    opt.textContent = "Keine Gruppen vorhanden";
+    opt.disabled = true;
+    opt.selected = true;
+    selectElement.appendChild(opt);
+  } else {
+    groups.forEach(g => {
+      const opt = document.createElement('option');
+      opt.value = g.id;
+      opt.textContent = g.name;
+      selectElement.appendChild(opt);
+    });
+    if (currentVal && Array.from(selectElement.options).some(o => o.value === currentVal)) {
+      selectElement.value = currentVal;
+    }
+  }
+}
+
+function renderCurrentList() {
+  elements.groupsContainer.innerHTML = '';
+  elements.archiveList.innerHTML = '';
+  
+  populateGroupSelect(elements.newItemGroupSelect);
+  populateGroupSelect(elements.reviveItemGroupSelect);
+  
+  const items = appData.items[appData.currentListId] || [];
+  const groups = appData.groups[appData.currentListId] || [];
+  
+  const activeItems = items.filter(i => !i.done);
+  const archivedItems = items.filter(i => i.done);
+
+  const itemsByGroup = { unassigned: [] };
+  groups.forEach(g => itemsByGroup[g.id] = []);
+  
+  activeItems.forEach(item => {
+    if (item.groupId && itemsByGroup[item.groupId]) {
+      itemsByGroup[item.groupId].push(item);
     } else {
-        document.getElementById('math-answer-input').removeAttribute('inputmode');
-        document.getElementById('math-answer-input').removeAttribute('pattern');
+      itemsByGroup.unassigned.push(item);
     }
-    
-    const micArea = document.getElementById('mic-indicator-area');
-    const manualArea = document.getElementById('manual-btn-area');
-    const keyboardArea = document.getElementById('keyboard-input-area');
+  });
 
-    if (currentInputMode === 'mic') {
-        if (micArea) micArea.style.display = 'block';
-        if (manualArea) manualArea.style.display = 'none';
-        if (keyboardArea) keyboardArea.style.display = 'none';
-        micStatus.textContent = "🎙️ Hör zu...";
-        micStatus.style.backgroundColor = "#FEF3C7";
-        try { recognition.start(); } catch(e) {}
-    } else if (currentInputMode === 'manual') {
-        if (micArea) micArea.style.display = 'none';
-        if (manualArea) manualArea.style.display = 'block';
-        if (keyboardArea) keyboardArea.style.display = 'none';
-        try { recognition.stop(); } catch(e) {}
-    } else if (currentInputMode === 'keyboard') {
-        if (micArea) micArea.style.display = 'none';
-        if (manualArea) manualArea.style.display = 'none';
-        if (keyboardArea) keyboardArea.style.display = 'block';
-        try { recognition.stop(); } catch(e) {}
-    } else if (currentInputMode === 'mc') {
-        if (micArea) micArea.style.display = 'none';
-        if (manualArea) manualArea.style.display = 'none';
-        if (keyboardArea) keyboardArea.style.display = 'none';
-        try { recognition.stop(); } catch(e) {}
-    }
-    
-    showScreen('training');
-    updateProgressBar();
-    showWord();
-    
-    startTime = Date.now();
+  groups.forEach(group => {
+    const groupEl = createGroupElement(group.id, group.name, itemsByGroup[group.id]);
+    elements.groupsContainer.appendChild(groupEl);
+  });
+  
+  if (itemsByGroup.unassigned.length > 0) {
+    const unassignedEl = createGroupElement('unassigned', 'Ungruppiert (Fehlerhaft)', itemsByGroup.unassigned);
+    elements.groupsContainer.appendChild(unassignedEl);
+  }
+
+  archivedItems.forEach(item => {
+    const li = createListItemElement(item, true);
+    elements.archiveList.appendChild(li);
+  });
+  
+  elements.archiveCount.textContent = archivedItems.length;
+  if (archivedItems.length > 0) {
+    elements.archiveSection.style.display = 'block';
+  } else {
+    elements.archiveSection.style.display = 'none';
+  }
+  
+  setupSortable(); 
+  updateResetButtonState();
 }
 
-function showWord() {
-    const listLen = currentPackage.words ? currentPackage.words.length : currentPackage.items.length;
-    const mathVis = document.getElementById('math-visualization');
-    const mcGrid = document.getElementById('mc-options-grid');
-    if (mathVis) {
-        mathVis.style.display = 'none';
-        mathVis.innerHTML = '';
-    }
-    if (mcGrid) mcGrid.style.display = 'none';
-    if (currentInputMode === 'keyboard') {
-        const kbArea = document.getElementById('keyboard-input-area');
-        if (kbArea) kbArea.style.display = (currentSubject === 'englisch' && isMultipleChoice) ? 'none' : 'block';
-    }
+function createGroupElement(groupId, groupName, groupItems) {
+  const div = document.createElement('div');
+  div.className = `group-wrapper ${groupItems.length === 0 ? 'empty-group' : ''}`;
+  div.dataset.id = groupId;
+  
+  const isUnassigned = groupId === 'unassigned';
+  const hasOtherGroups = appData.groups[appData.currentListId].length > 0;
+  const isCollapsed = collapsedGroups[groupId] || false;
+  
+  let headerHtml = '';
+  if (!isUnassigned || hasOtherGroups) {
+    headerHtml = `
+      <div class="group-header no-print">
+        <div class="group-toggle" data-id="${groupId}">
+          <i class="ph ph-caret-${isCollapsed ? 'right' : 'down'}"></i>
+        </div>
+        <div class="${isUnassigned ? '' : 'group-drag-handle'}">
+          ${isUnassigned ? '' : '<i class="ph ph-dots-six-vertical"></i>'}
+        </div>
+        <h3>${escapeHTML(groupName)}</h3>
+        ${isUnassigned ? '' : `<button class="icon-btn del-group-btn" data-id="${groupId}" style="width: 32px; height: 32px; background: transparent; color: var(--danger);"><i class="ph ph-trash"></i></button>`}
+      </div>
+      <h3 class="print-only print-title" style="font-size: 14pt; margin-top: 10px; border: none; padding-bottom: 2px;">${escapeHTML(groupName)}</h3>
+    `;
+  }
+  
+  div.innerHTML = `
+    ${headerHtml}
+    <ul class="shopping-list group-list group-content ${isCollapsed ? 'collapsed' : ''}" data-group-id="${groupId}">
+    </ul>
+  `;
+  
+  const ul = div.querySelector('.shopping-list');
+  groupItems.forEach(item => {
+    ul.appendChild(createListItemElement(item, false));
+  });
+  
+  const toggleBtn = div.querySelector('.group-toggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      collapsedGroups[groupId] = !collapsedGroups[groupId];
+      renderCurrentList();
+    });
+  }
 
-    if (wordIndex < listLen) {
-        if (currentSubject === 'deutsch') {
-            if (currentPackage.id === 'paket_lrs_zwillinge') {
-                const item = currentPackage.items[wordIndex];
-                currentWordEl.innerHTML = '<span style="font-size:0.5em">🔊 Hör gut zu!</span>';
-                
-                if ('speechSynthesis' in window) {
-                    const utterance = new SpeechSynthesisUtterance(item.q);
-                    utterance.lang = 'de-DE';
-                    utterance.rate = 0.9;
-                    window.speechSynthesis.speak(utterance);
-                }
-                
-                if (mcGrid) {
-                    mcGrid.style.display = 'grid';
-                    let options = [item.q, item.a];
-                    options.sort(() => 0.5 - Math.random());
-                    
-                    mcGrid.innerHTML = '';
-                    options.forEach(opt => {
-                        const btn = document.createElement('button');
-                        btn.className = 'mc-btn';
-                        btn.textContent = opt;
-                        btn.onclick = () => handleMCAnswer(btn, opt, item.q);
-                        mcGrid.appendChild(btn);
-                    });
-                }
-                currentWordStartTime = Date.now();
-                return;
-            } else if (currentPackage.id === 'paket_lrs_luecken') {
-                let displayWord = currentPackage.items[wordIndex].q;
-                currentWordEl.textContent = displayWord;
-            } else {
-                let displayWord = currentPackage.words[wordIndex];
-                
-                if (currentPackage.id === 'paket_lrs_silbenband') {
-                    currentSilben = displayWord.split('|');
-                    silbenIndex = 0;
-                    currentWordEl.innerHTML = `<span class="s1">${currentSilben[0]}</span>`;
-                } else {
-                    if (useSyllableColors) {
-                        currentWordEl.innerHTML = colorizeSyllables(displayWord);
-                    } else {
-                        currentWordEl.textContent = displayWord.replace(/\|/g, '');
-                    }
-                    
-                    clearTimeout(blitzTimeout);
-                    if (useBlitzlicht) {
-                        blitzTimeout = setTimeout(() => {
-                            if (isTrainingActive) currentWordEl.innerHTML = '👁️';
-                        }, 1000);
-                    }
-                }
-            }
-            
-            if (currentInputMode === 'mic' && micStatus) {
-                micStatus.textContent = "🎙️ Hör zu...";
-            }
-            
-        } else if (currentSubject === 'mathe') {
-            let questionText = currentPackage.items[wordIndex].q;
-            const learnToggle = document.getElementById('math-learn-toggle');
-            if (learnToggle && learnToggle.checked) {
-                currentWordEl.innerHTML = `<span>${questionText}</span><span style="color: var(--secondary); margin-left: 12px; display: inline-block;">${currentPackage.items[wordIndex].a}</span>`;
-            } else {
-                currentWordEl.textContent = questionText;
-            }
-            
-            if (mathVis) {
-                const match = questionText.match(/(\d+)\s*x\s*(\d+)/);
-                if (match) {
-                    const factor1 = parseInt(match[1]);
-                    const factor2 = parseInt(match[2]);
-                    const cols = factor1;
-                    const rows = factor2;
-                    mathVis.style.display = 'flex';
-                    const emojis = ['🚗', '🍎', '⭐', '🎈', '🐶', '⚽', '🚀', '🐱', '🍪', '🍄'];
-                    const emoji = emojis[(factor1 * factor2 + wordIndex) % emojis.length];
-                    for (let r = 0; r < rows; r++) {
-                        const rowDiv = document.createElement('div');
-                        rowDiv.style.display = 'flex';
-                        rowDiv.style.gap = '8px';
-                        rowDiv.style.fontSize = (rows > 5 || cols > 5) ? '1.5rem' : '2.5rem';
-                        let rowHtml = '';
-                        for (let c = 0; c < cols; c++) {
-                            rowHtml += `<span>${emoji}</span>`;
-                        }
-                        rowDiv.innerHTML = rowHtml;
-                        mathVis.appendChild(rowDiv);
-                    }
-                }
-            }
-        } else if (currentSubject === 'englisch') {
-            const item = currentPackage.items[wordIndex];
-            const qTxt = currentEnglishDir === 'de-en' ? item.q : item.a;
-            const targetAns = currentEnglishDir === 'de-en' ? item.a : item.q;
-            currentWordEl.textContent = qTxt;
-            
-            if (isMultipleChoice) {
-                mcGrid.style.display = 'grid';
-                let options = [targetAns];
-                let allItems = [...currentPackage.items];
-                allItems.splice(wordIndex, 1);
-                allItems.sort(() => 0.5 - Math.random());
-                for(let i=0; i<3 && i<allItems.length; i++) {
-                    options.push(currentEnglishDir === 'de-en' ? allItems[i].a : allItems[i].q);
-                }
-                options.sort(() => 0.5 - Math.random());
-                
-                mcGrid.innerHTML = '';
-                options.forEach(opt => {
-                    const btn = document.createElement('button');
-                    btn.className = 'mc-btn';
-                    btn.textContent = opt;
-                    btn.onclick = () => handleMCAnswer(btn, opt, targetAns);
-                    mcGrid.appendChild(btn);
-                });
-            }
+  const delBtn = div.querySelector('.del-group-btn');
+  if (delBtn) {
+    delBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      deleteGroup(groupId);
+    });
+  }
+  
+  return div;
+}
+
+function createListItemElement(item, isArchived) {
+  const li = document.createElement('li');
+  li.className = `list-item ${isArchived ? 'done' : ''}`;
+  li.dataset.id = item.id;
+
+  const hasQty = item.quantity !== undefined && item.quantity !== null && item.quantity > 0;
+  li.innerHTML = `
+    <div class="drag-handle" title="Gedrückt halten zum Verschieben">
+      <i class="ph ph-dots-six-vertical" style="font-size: 1.5rem;"></i>
+    </div>
+    <div class="checkbox-visual">
+      <i class="ph-bold ph-check"></i>
+    </div>
+    <div class="item-controls qty-control">
+      <button class="qty-btn minus" style="display: ${hasQty ? 'flex' : 'none'};" data-id="${item.id}">-</button>
+      <span class="qty-value">${hasQty ? item.quantity : ''}</span>
+      <button class="qty-btn plus" data-id="${item.id}">+</button>
+    </div>
+    <span class="item-text">${escapeHTML(item.text)}</span>
+    <div class="item-actions">
+      <button class="edit-btn" data-id="${item.id}" title="Bearbeiten"><i class="ph ph-pencil"></i></button>
+      <button class="del-btn" data-id="${item.id}" title="Löschen"><i class="ph ph-trash"></i></button>
+    </div>
+  `;
+
+  const plusBtn = li.querySelector('.qty-btn.plus');
+  const minusBtn = li.querySelector('.qty-btn.minus');
+  const editBtn = li.querySelector('.edit-btn');
+  const delBtn = li.querySelector('.del-btn');
+  
+  plusBtn.addEventListener('click', (e) => { e.stopPropagation(); increaseQty(item.id); });
+  minusBtn.addEventListener('click', (e) => { e.stopPropagation(); decreaseQty(item.id); });
+  editBtn.addEventListener('click', (e) => { e.stopPropagation(); openEditModal(item.id); });
+  delBtn.addEventListener('click', (e) => { e.stopPropagation(); deleteItem(item.id); });
+
+  li.addEventListener('click', (e) => {
+    if (e.target.closest('.drag-handle') || e.target.closest('.item-controls') || e.target.closest('.item-actions')) return;
+    toggleItem(item.id);
+  });
+  
+  return li;
+}
+
+function updateResetButtonState() {
+  const items = appData.items[appData.currentListId] || [];
+  if (items.length === 0) {
+    elements.resetListBtn.style.background = 'var(--success)';
+    return;
+  }
+  const allDone = items.every(item => item.done);
+  if (allDone) {
+    elements.resetListBtn.style.background = '#9ca3af';
+    elements.resetListBtn.title = "Alle Artikel wieder aktivieren";
+  } else {
+    elements.resetListBtn.style.background = 'var(--success)';
+    elements.resetListBtn.title = "Alle abgehakten Artikel wieder aktivieren";
+  }
+}
+
+function escapeHTML(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function toggleAllItems() {
+  const items = appData.items[appData.currentListId] || [];
+  if (items.length === 0) return;
+  const hasDoneItems = items.some(item => item.done);
+  items.forEach(item => { item.done = !hasDoneItems; });
+  saveData();
+  renderCurrentList();
+}
+
+function toggleItem(itemId) {
+  const items = appData.items[appData.currentListId];
+  const groups = appData.groups[appData.currentListId] || [];
+  const item = items.find(i => i.id === itemId);
+  if (item) {
+    if (item.done) {
+      // Trying to revive from archive
+      const lowerText = normalizeItemText(item.text);
+      // Clean up any other duplicates in archive with same text
+      appData.items[appData.currentListId] = items.filter(i => i === item || !(i.done && normalizeItemText(i.text) === lowerText));
+
+      const groupExists = item.groupId && groups.some(g => g.id === item.groupId);
+      if (groupExists) {
+        item.done = false;
+        const idx = appData.items[appData.currentListId].indexOf(item);
+        if (idx > -1) {
+          appData.items[appData.currentListId].splice(idx, 1);
+          appData.items[appData.currentListId].unshift(item);
         }
-        
-        currentWordEl.style.transform = 'scale(0.9)';
-        setTimeout(() => {
-            currentWordEl.style.transform = 'scale(1)';
-        }, 50);
-
-        currentWordStartTime = Date.now();
-
-        if (currentInputMode === 'keyboard' && mathAnswerInput) {
-            currentAttempts = 0;
-            mathAnswerInput.disabled = false;
-            mathAnswerInput.style.borderColor = "var(--primary)";
-            mathAnswerInput.style.color = "var(--primary)";
-            mathAnswerInput.value = '';
-            mathAnswerInput.focus();
+        if (item.groupId && collapsedGroups[item.groupId]) {
+          collapsedGroups[item.groupId] = false;
         }
+        saveData();
+        renderCurrentList();
+      } else {
+        if (groups.length === 0) {
+          alert("Bitte erstelle zuerst eine Gruppe, um diesen Artikel wiederherzustellen!");
+          return;
+        }
+        revivingItemId = itemId;
+        elements.reviveItemModal.classList.add('active');
+        if (elements.reviveItemGroupSelect.options.length > 0) {
+           elements.reviveItemGroupSelect.selectedIndex = 0;
+        }
+      }
     } else {
-        finishTraining();
+      item.done = true;
+      saveData();
+      renderCurrentList();
     }
+  }
 }
 
+function addOrReviveItem(text, targetGroupId) {
+  const cleanText = (text || '').trim().replace(/[.,!?:;]+$/, '').trim();
+  if (!cleanText) return;
 
-function nextWord(wasCrash = false) {
-    if (currentSubject === 'deutsch' && currentPackage.id === 'paket_lrs_luecken' && !showingSolution) {
-        showingSolution = true;
-        currentWordEl.textContent = currentPackage.items[wordIndex].a;
-        currentWordEl.style.color = '#10B981'; // Green
-        return;
-    }
-    
-    if (currentSubject === 'deutsch' && currentPackage.id === 'paket_lrs_silbenband') {
-        if (silbenIndex < currentSilben.length - 1) {
-            silbenIndex++;
-            let html = '';
-            for(let i = 0; i <= silbenIndex; i++) {
-                html += `<span class="s${(i % 2) + 1}">${currentSilben[i]}</span>`;
-            }
-            currentWordEl.innerHTML = html;
-            return;
-        } else if (silbenIndex === currentSilben.length - 1) {
-            silbenIndex++;
-            currentWordEl.innerHTML = currentSilben.join(''); // Full word
-            return;
-        }
-    }
-    
-    showingSolution = false;
-    currentWordEl.style.color = '';
-    
-    if (currentSubject === 'deutsch') {
-        const durationMs = Date.now() - currentWordStartTime;
-        const durationSec = durationMs / 1000;
-        
-        let targetWord = '';
-        if (currentPackage.items) {
-            targetWord = currentPackage.items[wordIndex].q;
-        } else {
-            targetWord = currentPackage.words[wordIndex];
-        }
-        
-        const cleanWord = targetWord.replace(/\|/g, '');
-        const wordSpb = durationSec / cleanWord.length;
-        
-        // Track stats
-        const existing = wordStats.find(w => w.word === cleanWord);
-        if (existing) {
-            existing.spb = wordSpb;
-            existing.time = durationSec;
-        } else {
-            wordStats.push({ word: cleanWord, spb: wordSpb, time: durationSec });
-        }
+  const currentListId = appData.currentListId;
+  if (!appData.items[currentListId]) appData.items[currentListId] = [];
+  const items = appData.items[currentListId];
+  const groups = appData.groups[currentListId] || [];
+  const lowerText = normalizeItemText(cleanText);
 
-        if (durationMs > 2500) {
-            if (currentPackage.id === 'paket_abc_gross' || currentPackage.id === 'paket_abc_klein') {
-                currentPackage.words.push(currentPackage.words[wordIndex]);
-            }
-            if (!failedTasks.some(t => t.q === targetWord)) {
-                failedTasks.push({ q: targetWord, a: '' });
-            }
-        }
+  // 1. Is it already active in the list?
+  const existingActive = items.find(i => !i.done && normalizeItemText(i.text) === lowerText);
+  if (existingActive) {
+    // Remove any leftover duplicate copies in the archive
+    appData.items[currentListId] = items.filter(i => !(i.done && normalizeItemText(i.text) === lowerText));
+    
+    // Uncollapse its group so it's visible to the user
+    if (existingActive.groupId && collapsedGroups[existingActive.groupId]) {
+      collapsedGroups[existingActive.groupId] = false;
+    }
+    saveData();
+    renderCurrentList();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  // 2. Is it in the archive? Revive it!
+  const archivedMatches = items.filter(i => i.done && normalizeItemText(i.text) === lowerText);
+  if (archivedMatches.length > 0) {
+    // Prefer match that already has a valid group
+    archivedMatches.sort((a, b) => {
+      const aHasGroup = a.groupId && groups.some(g => g.id === a.groupId) ? 1 : 0;
+      const bHasGroup = b.groupId && groups.some(g => g.id === b.groupId) ? 1 : 0;
+      return bHasGroup - aHasGroup;
+    });
+
+    const itemToRevive = archivedMatches[0];
+    itemToRevive.done = false;
+
+    // Keep stored group if still valid, otherwise use selected group
+    const groupExists = itemToRevive.groupId && groups.some(g => g.id === itemToRevive.groupId);
+    if (!groupExists && targetGroupId) {
+      itemToRevive.groupId = targetGroupId;
     }
 
-    wordIndex++;
-    updateProgressBar();
-    showWord();
-}
-
-function updateProgressBar() {
-    const listLen = currentPackage.words ? currentPackage.words.length : currentPackage.items.length;
-    const percent = (wordIndex / listLen) * 100;
-    progressBar.style.width = `${percent}%`;
-}
-
-function cancelTraining() {
-    isTrainingActive = false;
-    try { recognition.stop(); } catch(e) {}
-    showScreen('start');
-}
-
-// --- Results & Validation Logic ---
-function finishTraining() {
-    isTrainingActive = false;
-    try { recognition.stop(); } catch(e) {}
-    
-    const endTime = Date.now();
-    const totalSeconds = (endTime - startTime) / 1000;
-    
-    let spb = 0;
-    if (currentSubject === 'deutsch') {
-        let totalLetters = 0;
-        if (currentPackage.words) {
-            totalLetters = currentPackage.words.reduce((sum, word) => sum + word.length, 0);
-        } else if (currentPackage.items) {
-            totalLetters = currentPackage.items.reduce((sum, item) => sum + item.a.length, 0);
-        }
-        spb = totalSeconds / totalLetters;
+    // Uncollapse group if collapsed
+    if (itemToRevive.groupId && collapsedGroups[itemToRevive.groupId]) {
+      collapsedGroups[itemToRevive.groupId] = false;
     }
-    
-    // Vermerken, dass das Paket heute abgeschlossen wurde
-    localStorage.setItem(`lastCompleted_${currentPackage.id}`, new Date().toISOString());
-    
-    showResults(totalSeconds, spb);
+
+    // Remove any additional duplicate copies in the archive
+    const extraDuplicates = archivedMatches.slice(1);
+    if (extraDuplicates.length > 0) {
+      appData.items[currentListId] = appData.items[currentListId].filter(i => !extraDuplicates.includes(i));
+    }
+
+    // Move revived item to the top of active items
+    const currentIndex = appData.items[currentListId].indexOf(itemToRevive);
+    if (currentIndex > -1) {
+      appData.items[currentListId].splice(currentIndex, 1);
+      appData.items[currentListId].unshift(itemToRevive);
+    }
+
+    saveData();
+    renderCurrentList();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  // 3. Brand new item
+  const newItem = {
+    id: 'item_' + Date.now().toString(36) + Math.random().toString(36).substr(2),
+    text: cleanText,
+    done: false,
+    groupId: targetGroupId
+  };
+
+  if (targetGroupId && collapsedGroups[targetGroupId]) {
+    collapsedGroups[targetGroupId] = false;
+  }
+
+  appData.items[currentListId].unshift(newItem);
+  saveData();
+  renderCurrentList();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function showResults(currentSeconds, currentSpb) {
-    resTime.textContent = `${currentSeconds.toFixed(1)} s`;
-    
-    feedbackMsg.classList.add('hidden');
-    feedbackMsg.textContent = "";
-    
-    const storageKey = `blitzlesen_${currentPackage.id}`;
-    const previousDataRaw = localStorage.getItem(storageKey);
-    
-    let isNewBest = false;
-    let showEdgeCaseFeedback = false;
-    
-    const storageKeyCount = `blitzlesen_${currentPackage.id}_count`;
-    let playCount = parseInt(localStorage.getItem(storageKeyCount) || '0');
-    
-    // In finishTraining wird es nicht erhöht, wir machen es hier:
-    // Wait, let's just make sure we only increase it once per finish.
-    // I'll increment it here in showResults.
-    playCount++;
-    localStorage.setItem(storageKeyCount, playCount);
+function addItem() {
+  const groups = appData.groups[appData.currentListId] || [];
+  if (groups.length === 0) {
+    alert("Bitte erstelle zuerst eine Gruppe (Ordner-Symbol oben), bevor du Artikel hinzufügst!");
+    return;
+  }
+  const text = elements.newItemInput.value.trim();
+  if (!text) return;
+  
+  const groupId = elements.newItemGroupSelect.value;
+  if (!groupId) return;
+  
+  addOrReviveItem(text, groupId);
+  elements.newItemInput.value = '';
+}
 
-    if (currentSubject === 'deutsch') {
-        resSpbCard.style.display = 'block';
-        resSpb.textContent = currentSpb.toFixed(2);
-        
-        if (previousDataRaw) {
-            const prevData = JSON.parse(previousDataRaw);
-            if (currentSpb < prevData.spb) {
-                isNewBest = true;
-                if (currentSeconds > prevData.time) {
-                    showEdgeCaseFeedback = true;
-                }
-            }
-        } else {
-            isNewBest = true;
-        }
+function createNewList(name) {
+  const id = 'list_' + Date.now();
+  appData.lists.push({ id, name });
+  appData.groups[id] = [];
+  appData.items[id] = [];
+  appData.currentListId = id;
+  saveData();
+  renderApp();
+}
+
+let isDeleteListWarning = false;
+let deleteConfirmTimeout = null;
+
+function deleteCurrentList() {
+  if (isDeleteListWarning) {
+    appData.lists = appData.lists.filter(l => l.id !== appData.currentListId);
+    delete appData.items[appData.currentListId];
+    delete appData.groups[appData.currentListId];
+    ensureAppDataIntegrity();
+    if (appData.lists.length > 0) appData.currentListId = appData.lists[0].id;
+    saveData();
+    renderApp();
+    elements.deleteListBtn.innerHTML = '<i class="ph ph-trash" style="font-size: 1.5rem;"></i>';
+    isDeleteListWarning = false;
+    clearTimeout(deleteConfirmTimeout);
+    alert("Liste wurde erfolgreich gelöscht!");
+  } else {
+    elements.deleteListBtn.innerHTML = '<i class="ph-bold ph-warning" style="font-size: 1.5rem;"></i>';
+    isDeleteListWarning = true;
+    clearTimeout(deleteConfirmTimeout);
+    deleteConfirmTimeout = setTimeout(() => {
+      elements.deleteListBtn.innerHTML = '<i class="ph ph-trash" style="font-size: 1.5rem;"></i>';
+      isDeleteListWarning = false;
+    }, 3000);
+  }
+}
+
+function deleteGroup(groupId) {
+  if (confirm("Gruppe wirklich löschen? Enthaltene Artikel wandern ins Archiv.")) {
+    appData.groups[appData.currentListId] = appData.groups[appData.currentListId].filter(g => g.id !== groupId);
+    appData.items[appData.currentListId].forEach(item => {
+      if (item.groupId === groupId) {
+        item.groupId = null;
+        item.done = true; // Send to archive
+      }
+    });
+    saveData();
+    renderCurrentList();
+  }
+}
+
+function deleteItem(itemId) {
+  const items = appData.items[appData.currentListId];
+  appData.items[appData.currentListId] = items.filter(i => i.id !== itemId);
+  saveData();
+  renderCurrentList();
+}
+
+function increaseQty(itemId) {
+  const item = appData.items[appData.currentListId].find(i => i.id === itemId);
+  if (item) {
+    if (item.quantity === undefined || item.quantity === null) {
+      item.quantity = 1;
     } else {
-        // Mathe Modus
-        resSpbCard.style.display = 'none';
+      item.quantity += 1;
+    }
+    saveData();
+    renderCurrentList();
+  }
+}
+
+function decreaseQty(itemId) {
+  const item = appData.items[appData.currentListId].find(i => i.id === itemId);
+  if (item && item.quantity) {
+    item.quantity -= 1;
+    if (item.quantity <= 0) item.quantity = null;
+    saveData();
+    renderCurrentList();
+  }
+}
+
+function openEditModal(itemId) {
+  const item = appData.items[appData.currentListId].find(i => i.id === itemId);
+  if (item) {
+    editingItemId = itemId;
+    elements.editItemNameInput.value = item.text;
+    elements.editItemModal.classList.add('active');
+    setTimeout(() => elements.editItemNameInput.focus(), 100);
+  }
+}
+
+function saveEditedItem() {
+  if (!editingItemId) return;
+  const item = appData.items[appData.currentListId].find(i => i.id === editingItemId);
+  if (item) {
+    const newText = elements.editItemNameInput.value.trim();
+    if (newText) {
+      item.text = newText;
+      saveData();
+      renderCurrentList();
+    }
+  }
+  elements.editItemModal.classList.remove('active');
+  editingItemId = null;
+}
+
+function setupSortable() {
+  sortableInstances.forEach(s => s.destroy());
+  sortableInstances = [];
+
+  // Group sorting
+  sortableInstances.push(Sortable.create(elements.groupsContainer, {
+    handle: '.group-drag-handle',
+    animation: 200,
+    draggable: '.group-wrapper:not([data-id="unassigned"])',
+    onEnd: function () {
+      const groups = appData.groups[appData.currentListId];
+      const newGroups = [];
+      Array.from(elements.groupsContainer.children).forEach(child => {
+        const gid = child.dataset.id;
+        if (gid && gid !== 'unassigned') {
+          const g = groups.find(g => g.id === gid);
+          if (g) newGroups.push(g);
+        }
+      });
+      appData.groups[appData.currentListId] = newGroups;
+      saveData();
+    }
+  }));
+
+  // Item sorting
+  const groupLists = elements.groupsContainer.querySelectorAll('.group-list');
+  groupLists.forEach(ul => {
+    sortableInstances.push(Sortable.create(ul, {
+      group: 'shared',
+      handle: '.drag-handle',
+      animation: 200,
+      ghostClass: 'sortable-ghost',
+      dragClass: 'sortable-drag',
+      delay: 200,
+      delayOnTouchOnly: true,
+
+      onStart: function () { elements.trashZone.classList.add('visible'); },
+      onMove: function (evt, originalEvent) {
+        if (!originalEvent) return;
+        const x = originalEvent.touches ? originalEvent.touches[0].clientX : originalEvent.clientX;
+        const y = originalEvent.touches ? originalEvent.touches[0].clientY : originalEvent.clientY;
+        const trashRect = elements.trashZone.getBoundingClientRect();
+        const inTrash = (x >= trashRect.left && x <= trashRect.right && y >= trashRect.top && y <= trashRect.bottom);
+        if (inTrash) elements.trashZone.classList.add('drag-over');
+        else elements.trashZone.classList.remove('drag-over');
+      },
+      onEnd: function (evt) {
+        elements.trashZone.classList.remove('visible');
+        elements.trashZone.classList.remove('drag-over');
+
+        const originalEvent = evt.originalEvent;
+        if (!originalEvent) return;
+        const x = originalEvent.changedTouches ? originalEvent.changedTouches[0].clientX : originalEvent.clientX;
+        const y = originalEvent.changedTouches ? originalEvent.changedTouches[0].clientY : originalEvent.clientY;
+        const trashRect = elements.trashZone.getBoundingClientRect();
+        const inTrash = (x >= trashRect.left && x <= trashRect.right && y >= trashRect.top && y <= trashRect.bottom);
+        if (inTrash) {
+          deleteItem(evt.item.dataset.id);
+          return; 
+        }
+
+        const items = appData.items[appData.currentListId];
+        const newItemsOrder = [];
         
-        if (previousDataRaw) {
-            const prevData = JSON.parse(previousDataRaw);
-            if (currentSeconds < prevData.time) {
-                isNewBest = true;
+        const allGroupLists = elements.groupsContainer.querySelectorAll('.group-list');
+        allGroupLists.forEach(listEl => {
+          const groupId = listEl.dataset.groupId === 'unassigned' ? null : listEl.dataset.groupId;
+          Array.from(listEl.children).forEach(li => {
+            const itemId = li.dataset.id;
+            const item = items.find(i => i.id === itemId);
+            if (item) {
+              item.groupId = groupId;
+              newItemsOrder.push(item);
             }
-        } else {
-            isNewBest = true;
-        }
-    }
-    
-    // IMMER Konfetti (Motivation ist wichtig bei LRS)
-    triggerConfetti(isNewBest ? 3000 : 1000); 
-    
-    if (isNewBest) {
-        localStorage.setItem(storageKey, JSON.stringify({
-            time: currentSeconds,
-            spb: currentSubject === 'deutsch' ? currentSpb : 0,
-            date: new Date().toISOString()
-        }));
-        
-        if (showEdgeCaseFeedback) {
-            feedbackMsg.textContent = "Wahnsinn! Du hast zwar länger gebraucht, weil die Wörter riiiesig waren, aber deine Lesegeschwindigkeit pro Buchstabe ist eigentlich sogar SCHNELLER geworden!";
-        } else {
-            feedbackMsg.textContent = "🎉 Neuer Highscore! Du bist super schnell geworden!";
-        }
-    } else {
-        // Kein Highscore, aber trotzdem loben!
-        feedbackMsg.textContent = `Klasse! Du hast das Paket schon ${playCount}x geübt! Je öfter du übst, desto schneller wird dein Gehirn.`;
-    }
-    feedbackMsg.classList.remove('hidden');
-    
-    const statsContainer = document.getElementById('word-stats-container');
-    const statsList = document.getElementById('word-stats-list');
-    
-    if (currentSubject === 'deutsch' && wordStats.length > 0) {
-        wordStats.sort((a, b) => b.spb - a.spb);
-        let listHtml = '';
-        wordStats.forEach(item => {
-            let color = '#10B981'; // Grün
-            if (item.spb > 0.8) color = '#EF4444'; // Rot
-            else if (item.spb > 0.4) color = '#F59E0B'; // Orange
-            
-            listHtml += `<li style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #E5E7EB;">
-                <span>${item.word}</span>
-                <span style="color: ${color}; font-weight: bold;">${item.spb.toFixed(2)} spB</span>
-            </li>`;
+          });
         });
-        if (statsList) statsList.innerHTML = listHtml;
-        if (statsContainer) statsContainer.style.display = 'block';
-    } else {
-        if (statsContainer) statsContainer.style.display = 'none';
-    }
-    
-    const failedContainer = document.getElementById('failed-tasks-container');
-    const failedList = document.getElementById('failed-tasks-list');
-    if (failedTasks.length > 0) {
-        failedList.innerHTML = failedTasks.map(t => `<li>${t.q} <span style="color: var(--secondary)">${t.a}</span></li>`).join('');
-        if (failedContainer) failedContainer.style.display = 'block';
-    } else {
-        if (failedContainer) failedContainer.style.display = 'none';
-    }
-    
-    const btnRestart = document.getElementById('btn-restart-level');
-    const btnBackHome = document.getElementById('btn-back-home');
-    
-    if ((currentPackage.id.startsWith('paket_huerdenlauf') || currentPackage.id.startsWith('paket_stolper')) && failedTasks.length > 0) {
-        if (failedContainer) failedContainer.style.display = 'none'; // Hide default list
-        btnRestart.textContent = "Zur Auswertung ➔";
-        btnRestart.onclick = () => startReviewSession();
-        btnBackHome.style.display = "none";
-    } else {
-        btnRestart.textContent = "Nochmal spielen";
-        btnRestart.onclick = () => startTraining(currentPackage.id);
-        btnBackHome.style.display = "block";
-    }
-    
-    renderPackages();
-    showScreen('result');
+        
+        const archivedItems = items.filter(i => i.done);
+        appData.items[appData.currentListId] = [...newItemsOrder, ...archivedItems];
+        saveData();
+      }
+    }));
+  });
 }
 
-let reviewQueue = [];
+function setupEventListeners() {
+  elements.listSelector.addEventListener('change', (e) => {
+    appData.currentListId = e.target.value;
+    saveData();
+    renderApp();
+  });
+  elements.addItemBtn.addEventListener('click', addItem);
+  
+  if (elements.micBtn) {
+    elements.micBtn.addEventListener('click', () => {
+      if (!recognition) return alert("Dein Browser unterstützt leider keine Spracherkennung.");
+      if (isRecording) recognition.stop();
+      else try { recognition.start(); } catch(e) {}
+    });
+  }
+  elements.newItemInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') addItem(); });
+  elements.deleteListBtn.addEventListener('click', deleteCurrentList);
+  elements.resetListBtn.addEventListener('click', toggleAllItems);
+  elements.printBtn.addEventListener('click', () => window.print());
 
-window.startReviewSession = function() {
-    reviewQueue = [...failedTasks];
-    showNextReviewLetter();
+  // Lists Modal
+  elements.addListBtn.addEventListener('click', () => {
+    elements.newListNameInput.value = '';
+    elements.newListModal.classList.add('active');
+    setTimeout(() => elements.newListNameInput.focus(), 100);
+  });
+  elements.cancelListBtn.addEventListener('click', () => elements.newListModal.classList.remove('active'));
+  elements.confirmListBtn.addEventListener('click', () => {
+    const name = elements.newListNameInput.value.trim();
+    if (name) { createNewList(name); elements.newListModal.classList.remove('active'); }
+  });
+  elements.newListNameInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') elements.confirmListBtn.click(); });
+
+  // Groups Modal
+  elements.addGroupBtn.addEventListener('click', () => {
+    elements.newGroupNameInput.value = '';
+    elements.newGroupModal.classList.add('active');
+    setTimeout(() => elements.newGroupNameInput.focus(), 100);
+  });
+  elements.cancelGroupBtn.addEventListener('click', () => elements.newGroupModal.classList.remove('active'));
+  elements.confirmGroupBtn.addEventListener('click', () => {
+    const name = elements.newGroupNameInput.value.trim();
+    if (name) {
+      appData.groups[appData.currentListId].push({ id: 'group_' + Date.now(), name });
+      saveData();
+      renderCurrentList();
+      elements.newGroupModal.classList.remove('active');
+    }
+  });
+  elements.newGroupNameInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') elements.confirmGroupBtn.click(); });
+
+  // Edit Modal
+  elements.cancelEditBtn.addEventListener('click', () => {
+    elements.editItemModal.classList.remove('active');
+    editingItemId = null;
+  });
+  elements.confirmEditBtn.addEventListener('click', saveEditedItem);
+  elements.editItemNameInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') saveEditedItem(); });
+
+  // Revive Modal
+  elements.cancelReviveBtn.addEventListener('click', () => {
+    elements.reviveItemModal.classList.remove('active');
+    revivingItemId = null;
+  });
+  elements.confirmReviveBtn.addEventListener('click', () => {
+    if (revivingItemId) {
+      const items = appData.items[appData.currentListId];
+      const item = items.find(i => i.id === revivingItemId);
+      if (item) {
+        item.done = false;
+        item.groupId = elements.reviveItemGroupSelect.value;
+        const lowerText = normalizeItemText(item.text);
+        appData.items[appData.currentListId] = items.filter(i => i === item || !(i.done && normalizeItemText(i.text) === lowerText));
+
+        const idx = appData.items[appData.currentListId].indexOf(item);
+        if (idx > -1) {
+          appData.items[appData.currentListId].splice(idx, 1);
+          appData.items[appData.currentListId].unshift(item);
+        }
+        if (item.groupId && collapsedGroups[item.groupId]) {
+          collapsedGroups[item.groupId] = false;
+        }
+        saveData();
+        renderCurrentList();
+      }
+    }
+    elements.reviveItemModal.classList.remove('active');
+    revivingItemId = null;
+  });
+
+  // Archive toggle
+  elements.archiveHeader.addEventListener('click', () => {
+    const isHidden = elements.archiveList.style.display === 'none';
+    elements.archiveList.style.display = isHidden ? 'flex' : 'none';
+    elements.archiveToggleIcon.className = isHidden ? 'ph ph-caret-up' : 'ph ph-caret-down';
+  });
 }
 
-window.showNextReviewLetter = function() {
-    if (reviewQueue.length === 0) {
-        showScreen('start');
-        return;
-    }
-    
-    const task = reviewQueue.shift();
-    const cleanWord = task.q.replace(/\|/g, '');
-    const isLetter = cleanWord.length <= 3;
-    const lookupKey = isLetter ? cleanWord.toUpperCase() : cleanWord.toLowerCase();
-    
-    document.getElementById('review-letter').textContent = cleanWord;
-    const wordsContainer = document.getElementById('review-words');
-    wordsContainer.innerHTML = '';
-    
-    let entries = [];
-    if (isLetter && letterDictionary[lookupKey]) {
-        entries = letterDictionary[lookupKey];
-    } else if (!isLetter && wordDictionary[lookupKey]) {
-        entries = [wordDictionary[lookupKey]];
-    }
-    
-    if (entries.length > 0) {
-        entries.forEach(entry => {
-            const row = document.createElement('div');
-            row.style.fontSize = '2rem';
-            row.style.background = '#F3F4F6';
-            row.style.padding = '12px 24px';
-            row.style.borderRadius = '16px';
-            row.style.display = 'flex';
-            row.style.alignItems = 'center';
-            row.style.fontWeight = 'bold';
-            row.style.color = '#1F2937';
-            row.textContent = entry;
-            wordsContainer.appendChild(row);
-        });
-    } else {
-        wordsContainer.innerHTML = '<div style="font-size: 1.5rem;">Keine Beispiele.</div>';
-    }
-    
-    document.getElementById('btn-next-review').onclick = showNextReviewLetter;
-    
-    showScreen('review');
-}
-
-function triggerConfetti(durationParam = 3000) {
-    if (typeof confetti === 'function') {
-        const duration = durationParam;
-        const end = Date.now() + duration;
-
-        (function frame() {
-            confetti({
-                particleCount: 5,
-                angle: 60,
-                spread: 55,
-                origin: { x: 0 },
-                colors: ['#4F46E5', '#10B981', '#F59E0B']
-            });
-            confetti({
-                particleCount: 5,
-                angle: 120,
-                spread: 55,
-                origin: { x: 1 },
-                colors: ['#4F46E5', '#10B981', '#F59E0B']
-            });
-
-            if (Date.now() < end) {
-                requestAnimationFrame(frame);
-            }
-        }());
-    }
-}
-
-// Start
-document.addEventListener('DOMContentLoaded', init);
+init();
