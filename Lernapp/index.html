@@ -1,314 +1,152 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lernapp</title>
-    
-    <!-- PWA Manifest & Icons -->
-    <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="icon.svg">
-    <meta name="theme-color" content="#4F46E5">
-    <!-- Google Fonts for friendly typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Smart Einkaufsliste</title>
+  <meta name="description" content="Eine moderne, smarte Einkaufsliste mit Echtzeit-Synchronisation">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- SortableJS for smooth drag and drop -->
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+  <!-- Phosphor Icons for premium icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 <body>
-    <div id="app">
-        <!-- Subject Selection Screen -->
-        <section id="screen-subjects" class="screen active">
-            <header>
-                <h1>LernApp</h1>
-                <p>Was möchtest du heute üben?</p>
-            </header>
-            <main>
-                <div class="grid-container">
-                    <div class="package-card" onclick="openSubject('deutsch')">
-                        <div class="pack-level">Klasse 3</div>
-                        <div class="pack-title">📚 Deutsch</div>
-                        <div class="pack-preview">Blitzlesen, W-Wörter...</div>
-                    </div>
-                    <div class="package-card" onclick="openSubject('mathe')">
-                        <div class="pack-level">Klasse 3</div>
-                        <div class="pack-title">🔢 Mathe</div>
-                        <div class="pack-preview">Das kleine 1x1...</div>
-                    </div>
-                    <div class="package-card" onclick="openSubject('englisch')">
-                        <div class="pack-level">Neu</div>
-                        <div class="pack-title">🌍 Englisch</div>
-                        <div class="pack-preview">Eigene Vokabeln...</div>
-                    </div>
-                </div>
-                
-                <div style="margin-top: 40px; text-align: center; background: #F3F4F6; padding: 16px; border-radius: 12px;">
-                    <h3 style="margin-bottom: 12px; color: #374151;">⚙️ Fortschritt übertragen</h3>
-                    <div style="display: flex; gap: 12px; justify-content: center;">
-                        <button class="btn-secondary" onclick="exportData()" style="padding: 8px 16px; font-size: 1rem;">Exportieren</button>
-                        <button class="btn-secondary" onclick="importData()" style="padding: 8px 16px; font-size: 1rem;">Importieren</button>
-                    </div>
-                </div>
-            </main>
-        </section>
-
-        <!-- Start Screen (Level Selection) -->
-        <section id="screen-start" class="screen">
-            <header style="position: relative;">
-                <button class="btn-secondary" onclick="showScreen('subjects')" style="position: absolute; left: 0; top: 0; padding: 8px 16px; font-size: 1rem;">Zurück</button>
-                <h1 id="subject-header-title">🚀 Blitzlesen</h1>
-                <p id="subject-header-desc">Trainiere deinen Sichtwortschatz!</p>
-            </header>
-            <main>
-                <div id="global-input-mode-container" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; background: #FFFBEB; padding: 16px; border-radius: 12px; border: 2px solid #F59E0B;">
-                    <strong style="color: #B45309; font-size: 1.1rem; text-align: center;">Steuerung: Wie übt ihr?</strong>
-                    <div style="display: flex; justify-content: center; gap: 16px; margin-top: 8px;">
-                        <label style="cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 700;">
-                            <input type="radio" name="input-mode" value="mic" checked style="width: 20px; height: 20px; accent-color: #F59E0B;">
-                            🎙️ Spracherkennung
-                        </label>
-                        <label style="cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 700;">
-                            <input type="radio" name="input-mode" value="manual" style="width: 20px; height: 20px; accent-color: #F59E0B;">
-                            🖐️ Manuell (Button)
-                        </label>
-                        <label style="cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 700;">
-                            <input type="radio" name="input-mode" value="keyboard" style="width: 20px; height: 20px; accent-color: #F59E0B;">
-                            ⌨️ Eingabe
-                        </label>
-                    </div>
-                </div>
-                
-                <div id="deutsch-options-container" style="display: none; flex-direction: column; gap: 12px; margin-bottom: 24px; background: #FEF2F2; padding: 16px; border-radius: 12px; border: 2px solid #EF4444;">
-                    <strong style="color: #B91C1C; font-size: 1.1rem; text-align: center;">Lese-Einstellungen</strong>
-                    <label style="font-size: 1.1rem; font-weight: 800; color: #B91C1C; cursor: pointer; display: flex; align-items: center; gap: 12px;">
-                        <input type="checkbox" id="deutsch-blitz-toggle" style="width: 24px; height: 24px; accent-color: #EF4444;">
-                        ⚡ Blitzlicht-Modus (Wort verschwindet nach 1 Sek.)
-                    </label>
-                </div>
-                <div id="math-options-container" style="display: none; flex-direction: column; gap: 12px; margin-bottom: 24px; background: #EEF2FF; padding: 16px; border-radius: 12px; border: 2px solid var(--primary);">
-                    <label style="font-size: 1.1rem; font-weight: 800; color: var(--primary); cursor: pointer; display: flex; align-items: center; gap: 12px;">
-                        <input type="checkbox" id="math-learn-toggle" style="width: 24px; height: 24px; accent-color: var(--primary);">
-                        💡 Lern-Modus (Ergebnis sofort anzeigen)
-                    </label>
-                    <hr style="border: 0; height: 1px; background: #C7D2FE; margin: 4px 0;">
-                    <label style="font-size: 1.1rem; font-weight: 800; color: var(--primary); cursor: pointer; display: flex; align-items: center; gap: 12px;">
-                        <input type="checkbox" id="math-mix-toggle" style="width: 24px; height: 24px; accent-color: var(--primary);">
-                        🔀 Zahlen innerhalb der Reihe mischen
-                    </label>
-                </div>
-
-                <div id="english-options-container" style="display: none; flex-direction: column; gap: 12px; margin-bottom: 24px; background: #ECFDF5; padding: 16px; border-radius: 12px; border: 2px solid #10B981;">
-                    <strong style="color: #047857; font-size: 1.1rem; text-align: center;">Vokabel-Modus</strong>
-                    <div style="display: flex; flex-direction: column; gap: 8px;">
-                        <label style="cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 700;">
-                            <input type="radio" name="english-dir" value="de-en" checked style="width: 20px; height: 20px; accent-color: #10B981;">
-                            🇩🇪 Deutsch ➔ 🇬🇧 Englisch
-                        </label>
-                        <label style="cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 700;">
-                            <input type="radio" name="english-dir" value="en-de" style="width: 20px; height: 20px; accent-color: #10B981;">
-                            🇬🇧 Englisch ➔ 🇩🇪 Deutsch
-                        </label>
-                    </div>
-                    <hr style="border: 0; height: 1px; background: #A7F3D0; margin: 4px 0;">
-                    <label style="font-size: 1.1rem; font-weight: 800; color: #047857; cursor: pointer; display: flex; align-items: center; gap: 12px;">
-                        <input type="checkbox" id="english-mc-toggle" style="width: 24px; height: 24px; accent-color: #10B981;">
-                        👆 Multiple Choice (Antworten antippen)
-                    </label>
-                </div>
-                
-                <div id="create-vocab-container" style="display: none; margin-bottom: 24px; text-align: center;">
-                    <button class="btn-primary" onclick="openVocabEditor()" style="background: #10B981; width: 100%; box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);">➕ Neue Vokabelliste anlegen</button>
-                </div>
-
-                <div id="packages-container" class="grid-container">
-                    <!-- Cards will be injected by JavaScript -->
-                </div>
-            </main>
-        </section>
-
-        <!-- Training Session Screen -->
-        <section id="screen-training" class="screen">
-            <button id="btn-cancel" class="btn-secondary" aria-label="Abbrechen">Zurück</button>
-            <div class="word-display-container" style="flex-direction: column;">
-                <h2 id="current-word">Laden...</h2>
-                <div id="math-visualization" style="margin-top: 16px; display: none; gap: 8px; flex-direction: column; align-items: center;"></div>
-                <div id="hurdle-track" style="display: none; width: 100%; max-width: 300px; height: 100px; margin-top: 32px; position: relative; border-bottom: 4px solid #9CA3AF; overflow: hidden; margin-left: auto; margin-right: auto;">
-                    <div id="hurdle-runner" style="position: absolute; left: 10px; bottom: 0px; z-index: 10;">
-                        <svg width="60" height="80" viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><path d="M18,22 C15,5 45,5 48,22 C52,32 45,35 45,35 C45,35 30,20 18,22 Z" fill="#D9480F"/><circle cx="35" cy="25" r="12" fill="#FFCDB2"/><circle cx="41" cy="22" r="2" fill="#000"/><path d="M39,30 Q43,32 45,28" stroke="#000" fill="none" stroke-width="1.5" stroke-linecap="round"/><path d="M30,36 L25,55 L35,55 L38,36 Z" fill="#3B82F6"/><path d="M28,55 L15,65 L10,75" stroke="#1F2937" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M32,40 L20,45 L15,35" stroke="#FFCDB2" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M32,55 L40,65 L50,60" stroke="#1F2937" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M36,40 L45,45 L50,35" stroke="#FFCDB2" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </div>
-                    <div id="hurdle-obstacle" style="position: absolute; right: 40px; bottom: 0; font-size: 3.5rem; z-index: 5;">🚧</div>
-                </div>
-            </div>
-            
-            <div>
-                <div id="mic-indicator-area" class="status-indicator">
-                    <span id="mic-status" class="mic-icon">🎙️ Hör zu...</span>
-                </div>
-                
-                <div id="manual-btn-area" style="text-align: center; margin-bottom: 24px; display: none;">
-                    <button id="btn-next-manual" class="btn-primary" style="font-size: 1.5rem; padding: 16px 64px; border-radius: 99px; box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.4); width: 100%; max-width: 300px;">Weiter ➔</button>
-                </div>
-
-                <div id="keyboard-input-area" style="text-align: center; margin-bottom: 24px; display: none;">
-                    <form id="math-answer-form">
-                        <input type="text" id="math-answer-input" enterkeyhint="done" placeholder="?" style="font-size: 3rem; padding: 16px; border-radius: 20px; border: 4px solid var(--primary); width: 100%; max-width: 300px; text-align: center; font-family: 'Nunito', sans-serif; font-weight: 900; color: var(--primary); outline: none; box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.2);">
-                        <button type="submit" style="position: absolute; opacity: 0; width: 1px; height: 1px;"></button>
-                    </form>
-                </div>
-
-                <div id="mc-options-grid" style="display: none; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; max-width: 500px; width: 100%; margin-left: auto; margin-right: auto;">
-                    <!-- Injected via JS -->
-                </div>
-
-                <div class="progress-bar-container" style="width: 100%; max-width: 400px; margin: 0 auto 16px auto;">
-                    <div id="progress-bar"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Result Screen -->
-        <section id="screen-result" class="screen">
-            <header>
-                <h1>Klasse gemacht! 🎉</h1>
-            </header>
-            <main class="result-details">
-                <div class="stat-card">
-                    <h3>Deine Zeit</h3>
-                    <p id="res-time" class="stat-value">-- s</p>
-                </div>
-                <div id="res-spb-card" class="stat-card highlight">
-                    <h3>Sekunden pro Buchstabe</h3>
-                    <p id="res-spb" class="stat-value">--</p>
-                </div>
-                
-                <div id="feedback-message" class="feedback-msg hidden"></div>
-
-                <div id="word-stats-container" class="stat-card" style="display: none; border-color: #3B82F6; background: #EFF6FF; margin-bottom: 16px;">
-                    <h3 style="color: #1E3A8A; margin-bottom: 12px; border-bottom: 2px solid #BFDBFE; padding-bottom: 8px;">Wort-Übersicht</h3>
-                    <ul id="word-stats-list" style="list-style: none; padding: 0; margin: 0; font-size: 1.1rem; font-weight: 700; color: #1F2937;">
-                        <!-- Injected via JS -->
-                    </ul>
-                </div>
-
-                <div id="failed-tasks-container" class="stat-card" style="display: none; border-color: #EF4444; background: #FEF2F2;">
-                    <h3 style="color: #991B1B;">Das üben wir nochmal:</h3>
-                    <ul id="failed-tasks-list" style="list-style: none; padding: 0; margin-top: 12px; font-size: 1.25rem; font-weight: 700; color: var(--text-main);">
-                        <!-- Injected via JS -->
-                    </ul>
-                </div>
-
-                <div class="actions">
-                    <button id="btn-restart-level" class="btn-primary">Nochmal spielen</button>
-                    <button id="btn-back-home" class="btn-secondary">Andere Liste wählen</button>
-                </div>
-            </main>
-        </section>
-
-        <!-- Vocabulary Editor Screen -->
-        <section id="screen-vocab-editor" class="screen">
-            <header style="position: relative; padding-top: 50px;">
-                <button class="btn-secondary" onclick="showScreen('start')" style="position: absolute; left: 0; top: 0; padding: 8px 16px; font-size: 1rem;">Abbrechen</button>
-                <h1 style="margin-top: 0;">Neue Liste</h1>
-            </header>
-            <main>
-                <input type="text" id="vocab-list-title" placeholder="Name (z.B. Unit 1)" style="font-size: 1.5rem; padding: 12px; width: 100%; border-radius: 12px; border: 2px solid #D1D5DB; margin-bottom: 24px; outline: none; font-family: 'Nunito', sans-serif; font-weight: 700;">
-                
-                <div id="vocab-rows-container" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;">
-                    <!-- Rows injected here -->
-                </div>
-                
-                <button class="btn-secondary" onclick="addVocabRow()" style="width: 100%; margin-bottom: 24px; border: 2px dashed #9CA3AF; color: #4B5563; background: transparent; font-weight: 700; font-size: 1.2rem;">+ Wortpaar hinzufügen</button>
-                <button class="btn-primary" onclick="saveVocabPackage()" style="width: 100%; background: #10B981; box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);">💾 Liste speichern</button>
-            </main>
-        </section>
+  <div class="app-container">
+    <header class="app-header no-print">
+      <div class="header-content">
+        <h1><i class="ph-fill ph-shopping-cart"></i> ShopSync</h1>
         
-        <!-- Custom Deutsch Editor Screen -->
-        <section id="screen-custom-deutsch" class="screen">
-            <header style="position: relative; padding-top: 50px;">
-                <button class="btn-secondary" onclick="showScreen('start')" style="position: absolute; left: 0; top: 0; padding: 8px 16px; font-size: 1rem;">Abbrechen</button>
-                <h1 style="margin-top: 0;">Eigene Wörter</h1>
-            </header>
-            <main>
-                <input type="text" id="custom-de-title" placeholder="Name (z.B. Schulwörter)" style="font-size: 1.5rem; padding: 12px; width: 100%; border-radius: 12px; border: 2px solid #D1D5DB; margin-bottom: 24px; outline: none; font-family: 'Nunito', sans-serif; font-weight: 700;">
-                
-                <p style="text-align: left; margin-bottom: 12px; color: #4B5563; font-size: 1.1rem; font-weight: bold;">Trage hier alle Wörter ein (mit Komma getrennt):</p>
-                <textarea id="custom-de-words" placeholder="Baum, Schule, Katze, Auto..." style="width: 100%; height: 200px; padding: 12px; font-size: 1.2rem; border-radius: 12px; border: 2px solid #D1D5DB; margin-bottom: 24px; outline: none; font-family: 'Nunito', sans-serif; resize: vertical;"></textarea>
-                
-                <button class="btn-primary" onclick="saveCustomDeutschPackage()" style="width: 100%; background: #10B981; box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);">💾 Paket speichern</button>
-            </main>
-        </section>
-        
-        <!-- Reading Screen (Lesetexte) -->
-        <section id="screen-reading" class="screen">
-            <header style="position: relative; padding-top: 60px;">
-                <button class="btn-secondary" onclick="showScreen('start')" style="position: absolute; left: 0; top: 0; padding: 8px 16px; font-size: 1rem;">Zurück</button>
-                <button class="btn-secondary" onclick="window.printReading()" style="position: absolute; right: 0; top: 0; padding: 8px 16px; font-size: 1.5rem; border: none; background: transparent;">🖨️</button>
-                <h1 id="reading-title" style="margin-top: 0; line-height: 1.3;">Kapitel</h1>
-            </header>
-            <main style="display: flex; flex-direction: column; flex: 1;">
-                <div id="reading-content" style="flex: 1; font-size: 1.8rem; line-height: 1.8; text-align: left; padding: 20px; background: white; border-radius: 16px; border: 2px solid var(--border); box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); overflow-y: auto; margin-bottom: 24px; font-family: 'Nunito', sans-serif;">
-                    <!-- Text will be injected here -->
-                </div>
-                
-                <div class="actions" style="margin-top: auto; display: flex; gap: 12px; flex-direction: column;">
-                    <div style="display: flex; gap: 12px; width: 100%;">
-                        <button class="btn-secondary" onclick="prevChapter()" style="flex: 1; border: 2px solid #6B7280; color: #6B7280; background: white; font-size: 1.1rem; padding: 12px;">⬅️ Vorheriges</button>
-                        <button class="btn-secondary" onclick="nextChapter()" style="flex: 1; border: 2px solid #3B82F6; color: #3B82F6; background: white; font-size: 1.1rem; padding: 12px;">Nächstes ➡️</button>
-                    </div>
-                    <button class="btn-primary" onclick="finishReading()" style="background: #10B981; width: 100%;">✅ Gelesen (Fertig für heute)</button>
-                </div>
-            </main>
-        </section>
-        <!-- Review Screen (Auswertung Hürdenlauf) -->
-        <section id="screen-review" class="screen">
-            <header>
-                <h1 style="color: #EF4444;">Das üben wir nochmal!</h1>
-            </header>
-            <main style="display: flex; flex-direction: column; align-items: center; flex: 1;">
-                <div id="review-letter" style="font-size: 8rem; font-weight: 900; color: var(--primary); margin: 20px 0; line-height: 1;">A</div>
-                <div id="review-words" style="display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 400px; margin-bottom: 32px;">
-                    <!-- Injected via JS -->
-                </div>
-                <button id="btn-next-review" class="btn-primary" style="margin-top: auto; width: 100%; max-width: 300px;">Verstanden ➔</button>
-            </main>
-        </section>
-    </div>
-
-    <!-- Print Modal -->
-    <div id="print-modal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
-        <div style="background: white; padding: 24px; border-radius: 16px; width: 90%; max-width: 400px; text-align: center;">
-            <h2 style="margin-top: 0;">Liste drucken 🖨️</h2>
-            <p style="color: #4B5563; margin-bottom: 24px;">Wie soll der Ausdruck aussehen?</p>
-            <div style="display: flex; flex-direction: column; gap: 12px;">
-                <button class="btn-primary" onclick="executePrint('all')" style="background: #3B82F6;">📄 Komplette Liste (Lernen)</button>
-                <button class="btn-primary" onclick="executePrint('en-only')" style="background: #10B981;">🇬🇧 Englisch-Test (Ausfüllen)</button>
-                <button class="btn-primary" onclick="executePrint('de-only')" style="background: #F59E0B;">🇩🇪 Deutsch-Test (Ausfüllen)</button>
-                <button class="btn-secondary" onclick="document.getElementById('print-modal').style.display = 'none'" style="margin-top: 12px;">Abbrechen</button>
-            </div>
+        <div class="list-selector-container">
+          <select id="listSelector" class="modern-select" aria-label="Liste auswählen">
+            <!-- Options dynamically populated -->
+          </select>
+          <button id="addListBtn" class="icon-btn" title="Neue Liste erstellen">
+            <i class="ph ph-plus"></i>
+          </button>
         </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="list-header no-print">
+        <h2 id="currentListName">Meine Liste</h2>
+        <div class="list-actions">
+          <button id="addGroupBtn" class="icon-btn" title="Neue Gruppe hinzufügen" style="width: 48px; height: 48px; border-radius: 12px; background: var(--primary);">
+            <i class="ph ph-folder-plus" style="font-size: 1.5rem;"></i>
+          </button>
+          <button id="resetListBtn" class="icon-btn" title="Alle abgehakten Artikel wieder aktivieren" style="width: 48px; height: 48px; border-radius: 12px; background: var(--success);">
+            <i class="ph ph-arrow-counter-clockwise" style="font-size: 1.5rem;"></i>
+          </button>
+          <button id="printBtn" class="icon-btn" title="Liste drucken" style="width: 48px; height: 48px; border-radius: 12px;">
+            <i class="ph ph-printer" style="font-size: 1.5rem;"></i>
+          </button>
+          <button id="deleteListBtn" class="icon-btn" title="Aktuelle Liste löschen" style="width: 48px; height: 48px; border-radius: 12px; background: var(--danger);">
+            <i class="ph ph-trash" style="font-size: 1.5rem;"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Visible only during print -->
+      <h2 class="print-only print-title">Einkaufsliste: <span id="printListName"></span></h2>
+
+      <div class="add-item-container no-print">
+        <button id="micBtn" class="icon-btn mic-btn" title="Spracheingabe starten" style="flex-shrink: 0; width: 48px; height: 48px; border-radius: 12px; background: var(--primary);">
+          <i class="ph ph-microphone" style="font-size: 1.5rem;"></i>
+        </button>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 4px;">
+          <input type="text" id="newItemInput" placeholder="Was brauchen wir? (Bsp: Milch)" autocomplete="off">
+          <select id="newItemGroupSelect" class="modern-select" style="font-size: 0.9rem; padding: 6px;">
+            <option value="unassigned">Ungruppiert</option>
+          </select>
+        </div>
+        <button id="addItemBtn" class="primary-btn">
+          <i class="ph ph-plus-circle"></i> Hinzufügen
+        </button>
+      </div>
+
+      <div class="items-container" id="groupsContainer">
+        <!-- Groups and items will be injected here -->
+      </div>
+
+      <div class="archive-section no-print" id="archiveSection" style="display: none;">
+        <div class="archive-header" id="archiveHeader">
+          <i class="ph ph-caret-down" id="archiveToggleIcon"></i>
+          <span>Archiv / Erledigt (<span id="archiveCount">0</span>)</span>
+        </div>
+        <ul id="archiveList" class="archive-list" style="display: none;">
+          <!-- Archived items injected here -->
+        </ul>
+      </div>
+    </main>
+
+    <!-- Floating Trash Zone for Drag and Drop -->
+    <div id="trashZone" class="trash-zone no-print">
+      <div class="trash-content">
+        <i class="ph ph-trash"></i>
+        <span>Hierhin ziehen zum Löschen</span>
+      </div>
     </div>
+  </div>
 
-    <!-- Print Area -->
-    <div id="print-area" style="display: none;"></div>
+  <!-- Modal for New List -->
+  <div id="newListModal" class="modal-overlay no-print">
+    <div class="modal">
+      <h3>Neue Einkaufsliste</h3>
+      <input type="text" id="newListNameInput" placeholder="Name (z.B. Rewe, Rossmann)">
+      <div class="modal-actions">
+        <button id="cancelListBtn" class="secondary-btn">Abbrechen</button>
+        <button id="confirmListBtn" class="primary-btn">Erstellen</button>
+      </div>
+    </div>
+  </div>
 
-    <!-- Canvas Confetti Library via CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
-    <script src="stories.js"></script>
-    <script src="app.js"></script>
-    
-    <!-- Service Worker Registration for PWA -->
-    <script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js')
-            .then(registration => {
-              console.log('ServiceWorker registration successful with scope: ', registration.scope);
-            })
-            .catch(err => {
-              console.log('ServiceWorker registration failed: ', err);
-            });
-        });
-      }
-    </script>
+  <!-- Modal for New Group -->
+  <div id="newGroupModal" class="modal-overlay no-print">
+    <div class="modal">
+      <h3>Neue Gruppe</h3>
+      <input type="text" id="newGroupNameInput" placeholder="Name (z.B. Kühlregal, Obst)">
+      <div class="modal-actions">
+        <button id="cancelGroupBtn" class="secondary-btn">Abbrechen</button>
+        <button id="confirmGroupBtn" class="primary-btn">Erstellen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Editing Item -->
+  <div id="editItemModal" class="modal-overlay no-print">
+    <div class="modal">
+      <h3>Eintrag bearbeiten</h3>
+      <input type="text" id="editItemNameInput" placeholder="Artikelname (z.B. Milch)">
+      <div class="modal-actions">
+        <button id="cancelEditBtn" class="secondary-btn">Abbrechen</button>
+        <button id="confirmEditBtn" class="primary-btn">Speichern</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Reviving Item -->
+  <div id="reviveItemModal" class="modal-overlay no-print">
+    <div class="modal">
+      <h3>Artikel wiederherstellen</h3>
+      <p style="margin-bottom: 12px; color: var(--text-muted);">In welche Gruppe soll der Artikel verschoben werden?</p>
+      <select id="reviveItemGroupSelect" class="modern-select" style="width: 100%; margin-bottom: 24px;">
+        <option value="unassigned">Ungruppiert</option>
+      </select>
+      <div class="modal-actions">
+        <button id="cancelReviveBtn" class="secondary-btn">Abbrechen</button>
+        <button id="confirmReviveBtn" class="primary-btn">Wiederherstellen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase via CDN -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+  <script src="app.js?v=2"></script>
 </body>
 </html>
